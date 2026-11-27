@@ -798,6 +798,49 @@
       .slots-grid { grid-template-columns: repeat(3, 1fr); }
       .admin-grid-2 { grid-template-columns: 1fr; }
     }
+    .hero-card {
+    position: relative;
+}
+
+.carousel-prev,
+.carousel-next {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.carousel-prev {
+    left: 12px;
+}
+
+.carousel-next {
+    right: 12px;
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+    background: var(--gold-light);
+    color: #000;
+}
+
+#hero-carousel-img {
+    animation: carouselFade 0.7s ease;
+}
+
+@keyframes carouselFade {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
   </style>
 </head>
 <body>
@@ -845,21 +888,30 @@
         </div>
       </div>
 
-      <div class="hero-card">
-        <img src="img/corte1.jpg" alt="Atendimento Teran Barber Studio">
-        <div class="hero-card-info">
-          <div>
-            <span>Modalidades</span><br>
-            <strong>Studio e Domicilio</strong>
-          </div>
-          <div style="text-align: right;">
+    <div class="hero-card">
+
+     <img id="hero-carousel-img"
+         src="img/logo.jpg"
+         alt="Teran Barber Studio">
+
+     <button class="carousel-prev" onclick="mudarSlide(-1)" aria-label="Imagem anterior">❮</button>
+
+     <button class="carousel-next" onclick="mudarSlide(1)" aria-label="Próxima imagem">❯</button>
+
+    <div class="hero-card-info">
+        <div>
+            <span id="carousel-titulo">Teran Barber Studio</span><br>
+            <strong id="carousel-nome">Studio e Domicilio</strong>
+        </div>
+
+        <div style="text-align: right;">
             <span>Perfil Oficial</span><br>
             <strong id="marca-arroba">@teranbarberstudio</strong>
-          </div>
         </div>
-      </div>
-    </section>
+    </div>
 
+</div>
+</section>
     <!-- DESTAQUES DA MARCA -->
     <div class="brand-strip">
       <div class="brand-pill">
@@ -1200,7 +1252,7 @@
         <button class="cat-btn" id="tab-admin-barbeiros">💈 Barbeiros</button>
         <button class="cat-btn" id="tab-admin-agenda">📅 Horarios Agendados</button>
         <button class="cat-btn" id="tab-admin-clientes">⭐ Clientes e Fidelidade</button>
-        <button class="cat-btn" id="tab-admin-senha">🔑 Alterar Senha</button>
+        <button class="cat-btn" id="tab-admin-senha" style="display: none;">🔑 Alterar Senha</button>
       </div>
 
       <!-- ABA 1: SERVICOS -->
@@ -1243,22 +1295,52 @@
         <div id="admin-services-list"></div>
       </div>
 
-      <!-- ABA 2: BARBEIROS -->
-      <div id="pane-admin-barbeiros" style="display: none;">
-        <form id="barber-admin-form" style="background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;">
-          <h4 style="color: var(--gold-light); margin-bottom: 14px;">+ Adicionar Barbeiro</h4>
-          <div class="admin-grid-2">
-            <div class="form-group">
-              <label>Nome do Barbeiro *</label>
-              <input type="text" id="brb-nome" placeholder="Ex: Rafael" required>
-            </div>
-            <div class="form-group">
-              <label>Especialidade</label>
-              <input type="text" id="brb-esp" placeholder="Ex: Degrade, Barba e Combo">
-            </div>
-          </div>
-          <button type="submit" class="btn-gold">Adicionar Barbeiro</button>
-        </form>
+     <!-- ABA 2: BARBEIROS -->
+<div id="pane-admin-barbeiros" style="display: none;">
+
+  <form id="barber-admin-form" style="background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;">
+
+    <h4 style="color: var(--gold-light); margin-bottom: 14px;">
+      + Adicionar Barbeiro
+    </h4>
+
+    <input type="hidden" id="edit-barber-id">
+
+    <div class="admin-grid-2">
+
+      <div class="form-group">
+        <label>Nome do Barbeiro *</label>
+        <input type="text" id="brb-nome" placeholder="Ex: Rafael" required>
+      </div>
+
+      <div class="form-group">
+        <label>Especialidade</label>
+        <input type="text" id="brb-esp" placeholder="Ex: Degrade, Barba e Combo">
+      </div>
+
+      <div class="form-group">
+        <label for="brb-arquivo">Foto do Barbeiro</label>
+        <input type="file" id="brb-arquivo" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <img id="brb-preview"
+             alt="Prévia da foto"
+             style="display: none; width: 120px; height: 120px; object-fit: cover; border-radius: 12px;">
+      </div>
+
+    </div>
+
+    <button type="submit" class="btn-gold" id="brb-submit">
+      Adicionar Barbeiro
+    </button>
+
+  </form>
+
+  <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
+  <div id="admin-barbers-list"></div>
+
+</div>
 
         <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
         <div id="admin-barbers-list"></div>
@@ -1518,7 +1600,74 @@
       if (error) { console.error(error); return null; }
       return criado;
     }
+let slidesCarrossel = [];
+let indiceCarrossel = 0;
+let timerCarrossel = null;
 
+function atualizarCarrossel() {
+
+    slidesCarrossel = [
+        {
+            foto: 'img/logo.jpg',
+            titulo: 'Teran Barber Studio',
+            nome: 'Studio e Domicílio'
+        },
+
+        ...todosBarbeiros.filter(b => b.foto_url).map(b => ({
+            foto: b.foto_url,
+            titulo: b.nome,
+            nome: b.especialidade || 'Barbeiro'
+        }))
+    ];
+
+    indiceCarrossel = 0;
+
+    mostrarSlide();
+
+    clearInterval(timerCarrossel);
+
+    if (slidesCarrossel.length > 1) {
+        timerCarrossel = setInterval(() => {
+            mudarSlide(1);
+        }, 4000);
+    }
+}
+
+function mostrarSlide() {
+
+    const slide = slidesCarrossel[indiceCarrossel];
+
+    if (!slide) return;
+
+    const imagem = document.getElementById('hero-carousel-img');
+
+    imagem.style.animation = 'none';
+    void imagem.offsetWidth;
+    imagem.style.animation = 'carouselFade 0.7s ease';
+
+    imagem.src = slide.foto;
+    imagem.alt = slide.titulo;
+
+    document.getElementById('carousel-titulo').textContent = slide.titulo;
+    document.getElementById('carousel-nome').textContent = slide.nome;
+}
+
+function mudarSlide(direcao) {
+
+    if (slidesCarrossel.length <= 1) return;
+
+    indiceCarrossel = (
+        indiceCarrossel + direcao + slidesCarrossel.length
+    ) % slidesCarrossel.length;
+
+    mostrarSlide();
+
+    clearInterval(timerCarrossel);
+
+    timerCarrossel = setInterval(() => {
+        mudarSlide(1);
+    }, 4000);
+}
     async function carregarBarbeiros() {
       const { data, error } = await db.from('barbeiros').select('*').order('id', { ascending: true });
       if (error) { console.error(error); return; }
@@ -1529,6 +1678,7 @@
       ).join('');
 
       renderizarListaAdminBarbeiros();
+      atualizarCarrossel();
       await carregarHorariosDoDia();
     }
 
@@ -1935,26 +2085,130 @@
     };
 
     function renderizarListaAdminBarbeiros() {
-      const list = document.getElementById('admin-barbers-list');
-      list.innerHTML = todosBarbeiros.map(b => `
+    const list = document.getElementById('admin-barbers-list');
+
+    list.innerHTML = todosBarbeiros.map(b => `
         <div class="admin-row">
-          <div>
-            <strong>${b.nome}</strong>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">${b.especialidade || 'Barbeiro'}</div>
-          </div>
-          <button class="action-pill del" onclick="excluirBarbeiro(${b.id})">Remover</button>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+
+                <img src="${b.foto_url || 'img/logo.jpg'}"
+                     style="width: 60px; height: 60px; object-fit: cover; border-radius: 10px;">
+
+                <div>
+                    <strong>${b.nome}</strong>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                        ${b.especialidade || 'Barbeiro'}
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+
+                <button class="action-pill"
+                        onclick="editarBarbeiro(${b.id})">
+                    Editar
+                </button>
+
+                <button class="action-pill del"
+                        onclick="excluirBarbeiro(${b.id})">
+                    Remover
+                </button>
+
+            </div>
+
         </div>
-      `).join('');
+    `).join('');
+}
+window.editarBarbeiro = function(id) {
+
+    const b = todosBarbeiros.find(item => String(item.id) === String(id));
+
+    if (!b) return;
+
+    document.getElementById('edit-barber-id').value = b.id;
+    document.getElementById('brb-nome').value = b.nome;
+    document.getElementById('brb-esp').value = b.especialidade || "";
+    document.getElementById('brb-arquivo').value = "";
+
+    const preview = document.getElementById('brb-preview');
+
+    if (b.foto_url) {
+        preview.src = b.foto_url;
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
     }
 
-    document.getElementById('barber-admin-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const nome = document.getElementById('brb-nome').value.trim();
-      const especialidade = document.getElementById('brb-esp').value.trim() || 'Corte e Barba';
-      await db.from('barbeiros').insert([{ nome, especialidade }]);
-      e.target.reset();
-      await carregarBarbeiros();
+    document.getElementById('brb-submit').textContent = "Salvar Alterações";
+
+    document.getElementById('barber-admin-form').scrollIntoView({
+        behavior: 'smooth'
     });
+};
+
+    document.getElementById('barber-admin-form').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const id = document.getElementById('edit-barber-id').value;
+    const nome = document.getElementById('brb-nome').value.trim();
+    const especialidade = document.getElementById('brb-esp').value.trim() || 'Corte e Barba';
+    const arquivo = document.getElementById('brb-arquivo').files[0];
+
+    try {
+        const barbeiro = { nome, especialidade };
+
+        if (arquivo) {
+            barbeiro.foto_url = await enviarFotoDispositivo(arquivo);
+        }
+
+        let resultado;
+
+        if (id) {
+            resultado = await db.from('barbeiros')
+                .update(barbeiro)
+                .eq('id', id);
+        } else {
+            resultado = await db.from('barbeiros')
+                .insert([barbeiro]);
+        }
+
+        if (resultado.error) {
+            throw resultado.error;
+        }
+
+        e.target.reset();
+
+        document.getElementById('edit-barber-id').value = "";
+        document.getElementById('brb-preview').style.display = "none";
+        document.getElementById('brb-submit').textContent = "Adicionar Barbeiro";
+
+        await carregarBarbeiros();
+
+        alert("Barbeiro salvo com sucesso!");
+
+    } catch (error) {
+        alert("Erro ao salvar barbeiro: " + error.message);
+    }
+});
+document.getElementById('brb-arquivo').addEventListener('change', function () {
+    const arquivo = this.files[0];
+    const preview = document.getElementById('brb-preview');
+
+    if (arquivo) {
+        const leitor = new FileReader();
+
+        leitor.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        };
+
+        leitor.readAsDataURL(arquivo);
+    } else {
+        preview.style.display = "none";
+    }
+});
 
     window.excluirBarbeiro = async function(id) {
       if (todosBarbeiros.length <= 1) {
