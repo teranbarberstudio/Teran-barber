@@ -1623,7 +1623,11 @@
          p_barbeiro: barbeiroEscolhido
         });
 
-      if (error) { console.error(error); return; }
+      if (error) {
+        console.error(error);
+        alert("Erro nos horários: " + error.message);
+        return;
+      }
 
       const mapaOcupados = {};
       (ocupados || []).forEach(item => { mapaOcupados[item.horario] = item.status; });
