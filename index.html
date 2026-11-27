@@ -842,6 +842,13 @@
     to { opacity: 1; }
 }
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/pt.js"></script>
 </head>
 <body>
 
@@ -1145,10 +1152,12 @@
             <select id="booking-barber"></select>
           </div>
 
-          <div class="form-group">
-            <label for="booking-date">2. Escolha o dia:</label>
-            <input type="date" id="booking-date">
-          </div>
+         <div class="form-group">
+           <label for="booking-date">2. Escolha o dia:</label>
+
+           <input type="text" id="booking-date"
+              placeholder="DD/MM/AAAA">
+         </div>
 
           <label style="font-size: 0.83rem; color: var(--text-muted); font-weight: 600;">
 3. Toque em um horario livre para este barbeiro:
@@ -1191,7 +1200,29 @@
             <label>Seu WhatsApp *</label>
             <input type="tel" id="client-phone" placeholder="(21) 99999-9999" required>
           </div>
+ <div class="form-group">
+    <label for="codigo-indicacao">
+        Código de indicação (opcional)
+    </label>
 
+    <input
+        type="text"
+        id="codigo-indicacao"
+        placeholder="Digite o código de quem indicou"
+        maxlength="32"
+        autocomplete="off"
+        style="text-transform: uppercase;"
+    >
+
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+        🎁 <strong>Indique e Ganhe!</strong><br>
+        Indique 1 amigo e ganhe 20% de desconto.<br>
+        Acumule 2 indicações válidas, sem utilizar o desconto,
+        e ganhe 1 serviço grátis!<br>
+        As indicações são validadas após o primeiro atendimento
+        do amigo indicado.
+    </p>
+</div>
           <div class="fidelidade-box" id="fidelidade-status">
             Digite seu WhatsApp para consultar seus pontos (10 pontos = 1 servico de cortesia).
             <div id="area-usar-cortesia" style="display: none;">
@@ -1248,10 +1279,11 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="cat-btn active" id="tab-admin-servicos">✂ Servicos</button>
+        <button class="cat-btn active" id="tab-admin-servicos">✂ Serviços</button>
         <button class="cat-btn" id="tab-admin-barbeiros">💈 Barbeiros</button>
-        <button class="cat-btn" id="tab-admin-agenda">📅 Horarios Agendados</button>
+        <button class="cat-btn" id="tab-admin-agenda">📅 Horários Agendados</button>
         <button class="cat-btn" id="tab-admin-clientes">⭐ Clientes e Fidelidade</button>
+        <button class="cat-btn" id="tab-admin-configuracoes">⚙️ Configurações</button>
         <button class="cat-btn" id="tab-admin-senha" style="display: none;">🔑 Alterar Senha</button>
       </div>
 
@@ -1368,10 +1400,18 @@
               <label>WhatsApp / Telefone *</label>
               <input type="tel" id="cli-telefone" placeholder="(21) 99999-9999" required>
             </div>
-            <div class="form-group">
-              <label>Pontos Iniciais (0 a 9)</label>
-              <input type="number" id="cli-pontos" min="0" max="9" value="0">
-            </div>
+           <div class="form-group">
+    <label>Pontos Iniciais (0 a 9)</label>
+    <input type="number" id="cli-pontos" min="0" max="9" value="0">
+</div>
+
+<div class="form-group">
+    <label>Código de Indicação (Opcional)</label>
+    <input type="text" id="cli-indicacao" placeholder="Código de quem indicou">
+    <small style="color: var(--text-muted);">
+        Preencha somente para novos clientes indicados.
+    </small>
+</div>
           </div>
           <button type="submit" class="btn-gold">Salvar Cliente</button>
         </form>
@@ -1386,6 +1426,73 @@
       </div>
 
       <!-- ABA 5: ALTERAR SENHA -->
+       <div id="pane-admin-configuracoes" style="display: none;">
+
+    <h3>⚙️ Horários de funcionamento</h3>
+
+    <form id="config-horarios-form">
+
+        <div class="admin-grid-3">
+
+            <div class="form-group">
+                <label>Abertura</label>
+                <input type="time" id="cfg-abertura" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fechamento</label>
+                <input type="time" id="cfg-fechamento" required>
+            </div>
+
+            <div class="form-group">
+                <label>Início do almoço</label>
+                <input type="time" id="cfg-inicio-almoco" required>
+            </div>
+
+            <div class="form-group">
+                <label>Fim do almoço</label>
+                <input type="time" id="cfg-fim-almoco" required>
+            </div>
+
+            <div class="form-group">
+                <label>Duração do atendimento</label>
+                <select id="cfg-intervalo">
+                    <option value="15">15 minutos</option>
+                    <option value="30">30 minutos</option>
+                    <option value="45">45 minutos</option>
+                    <option value="60">60 minutos</option>
+                </select>
+            </div>
+
+        </div>
+
+        <h4>Dias de funcionamento</h4>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0;">
+
+            <label><input type="checkbox" class="cfg-dia" value="1"> Segunda</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="2"> Terça</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="3"> Quarta</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="4"> Quinta</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="5"> Sexta</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="6"> Sábado</label>
+
+            <label><input type="checkbox" class="cfg-dia" value="7"> Domingo</label>
+
+        </div>
+
+        <button type="submit" class="action-pill ok">
+            💾 Salvar Configurações
+        </button>
+
+    </form>
+
+</div>
       <div id="pane-admin-senha" style="display: none;">
         <form id="password-admin-form" style="background: var(--bg-elevated); padding: 22px; border-radius: 14px; border: 1px solid var(--border); max-width: 480px;">
           <h4 style="color: var(--gold-light); margin-bottom: 14px;">🔑 Alterar Senha de Acesso</h4>
@@ -1515,6 +1622,15 @@
     const hojeISO = new Date().toISOString().split('T')[0];
     const barberSelect = document.getElementById('booking-barber');
     const dateInput = document.getElementById('booking-date');
+    flatpickr(dateInput, {
+      locale: "pt",
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "d/m/Y",
+      minDate: "today",
+      defaultDate: "today",
+      disableMobile: true
+    });
     const adminDateInput = document.getElementById('admin-filter-date');
     dateInput.value = hojeISO;
     dateInput.min = hojeISO;
@@ -1543,7 +1659,7 @@
         .maybeSingle();
 
       if (!data) {
-        box.firstChild.textContent = "Novo cliente: ao confirmar seu 1o atendimento, voce comeca a acumular pontos (10 pontos = 1 cortesia).";
+        box.firstChild.textContent = "Novo cliente! Após concluir seu primeiro atendimento, você começará a acumular pontos de fidelidade. A cada 10 pontos, ganhe 1 serviço de cortesia.";
         return;
       }
 
@@ -1778,11 +1894,29 @@ function mudarSlide(direcao) {
         alert("Erro nos horários: " + error.message);
         return;
       }
+const { data: horariosDinamicos, error: erroHorarios } =
+    await db.rpc('gerar_horarios', {
+        p_data: dataEscolhida
+    });
 
+if (erroHorarios) {
+    console.error(erroHorarios);
+    alert("Erro ao carregar horários disponíveis.");
+    return;
+}
+
+const horariosDisponiveis = (horariosDinamicos || [])
+    .map(item => item.horario);
+
+if (horariosDisponiveis.length === 0) {
+    document.getElementById('slots-container').innerHTML =
+        '<p>Nenhum horário disponível para esta data.</p>';
+    return;
+}
       const mapaOcupados = {};
       (ocupados || []).forEach(item => { mapaOcupados[item.horario] = item.status; });
 
-      document.getElementById('slots-container').innerHTML = HORARIOS_PADRAO.map(hora => {
+      document.getElementById('slots-container').innerHTML = horariosDisponiveis.map(hora => {
         if (mapaOcupados[hora]) {
           return `<button type="button" class="slot-btn busy" disabled><span>${hora}</span><small>Ocupado</small></button>`;
         }
@@ -1818,24 +1952,30 @@ function mudarSlide(direcao) {
         clienteAtualAgenda &&
         clienteAtualAgenda.cortesias_disponiveis > 0;
 
-      const clienteSalvo = await salvarOuBuscarCliente(nome, telefone);
+    const codigoIndicacao = document
+    .getElementById('codigo-indicacao')
+    .value.trim().toUpperCase();
 
-      const { error } = await db.from('agendamentos').insert([{
-        data: dataISO,
-        horario: horarioSelecionado,
-        barbeiro_nome: barbeiro,
-        cliente_id: clienteSalvo ? clienteSalvo.id : null,
-        cliente_nome: nome,
-        cliente_telefone: telefone,
-        servico: servico,
-        tipo_atendimento: tipoAtendimentoAtual,
-        endereco: tipoAtendimentoAtual === 'Em Domicilio' ? endereco : null,
-        usou_cortesia: usouCortesia,
-        status: 'Aguardando WhatsApp'
-      }]);
+const { error } = await db.rpc('criar_agendamento', {
+    p_data: dataISO,
+    p_horario: horarioSelecionado,
+    p_barbeiro: barbeiro,
+    p_nome: nome,
+    p_telefone: telefone,
+    p_servico: servico,
+    p_tipo_atendimento: tipoAtendimentoAtual,
+    p_endereco: tipoAtendimentoAtual === 'Em Domicilio'
+        ? endereco
+        : null,
+    p_codigo: codigoIndicacao
+});
 
       if (error) {
-        alert("Esse horario com este barbeiro acabou de ser reservado! Escolha outro.");
+       alert(
+         error.code === '23505'
+        ? "Não foi possível reservar. Verifique se o horário ainda está disponível."
+        : "Erro ao agendar: " + error.message
+);
         carregarHorariosDoDia();
         return;
       }
@@ -1937,13 +2077,21 @@ function mudarSlide(direcao) {
     const paneAgd = document.getElementById('pane-admin-agenda');
     const paneCli = document.getElementById('pane-admin-clientes');
     const panePwd = document.getElementById('pane-admin-senha');
+    const tabCfg = document.getElementById('tab-admin-configuracoes');
+    const paneCfg = document.getElementById('pane-admin-configuracoes');
 
     function ativarAbaAdmin(abaAtiva, painelAtivo) {
-      [tabSrv, tabBrb, tabAgd, tabCli, tabPwd].forEach(t => t.classList.remove('active'));
-      [paneSrv, paneBrb, paneAgd, paneCli, panePwd].forEach(p => { p.style.display = 'none'; });
-      abaAtiva.classList.add('active');
-      painelAtivo.style.display = 'block';
-    }
+    [tabSrv, tabBrb, tabAgd, tabCli, tabPwd, tabCfg]
+        .forEach(t => t.classList.remove('active'));
+
+    [paneSrv, paneBrb, paneAgd, paneCli, panePwd, paneCfg]
+        .forEach(p => {
+            p.style.display = 'none';
+        });
+
+    abaAtiva.classList.add('active');
+    painelAtivo.style.display = 'block';
+}
 
     tabSrv.addEventListener('click', () => ativarAbaAdmin(tabSrv, paneSrv));
     tabBrb.addEventListener('click', () => ativarAbaAdmin(tabBrb, paneBrb));
@@ -1956,7 +2104,114 @@ function mudarSlide(direcao) {
       carregarClientesAdmin();
     });
     tabPwd.addEventListener('click', () => ativarAbaAdmin(tabPwd, panePwd));
+    tabCfg.addEventListener('click', () => {
+    ativarAbaAdmin(tabCfg, paneCfg);
+    carregarConfiguracoesHorarios();
+    });
+    flatpickr(
+    "#cfg-abertura, #cfg-fechamento, #cfg-inicio-almoco, #cfg-fim-almoco",
+    {
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: true,
+        locale: "pt",
+        minuteIncrement: 5,
+        disableMobile: true
+    }
+);
+    async function carregarConfiguracoesHorarios() {
 
+    const { data, error } = await db
+        .from('configuracoes_horarios')
+        .select('*')
+        .eq('id', 1)
+        .single();
+
+    if (error) {
+        alert("Erro ao carregar configurações: " + error.message);
+        return;
+    }
+
+    document.getElementById('cfg-abertura')
+    ._flatpickr.setDate(data.abertura.slice(0, 5));
+
+    document.getElementById('cfg-fechamento')
+    ._flatpickr.setDate(data.fechamento.slice(0, 5));
+
+    document.getElementById('cfg-inicio-almoco')
+    ._flatpickr.setDate(data.inicio_almoco.slice(0, 5));
+
+    document.getElementById('cfg-fim-almoco')
+    ._flatpickr.setDate(data.fim_almoco.slice(0, 5));
+
+    document.getElementById('cfg-intervalo').value =
+        data.intervalo;
+
+    document.querySelectorAll('.cfg-dia').forEach(dia => {
+        dia.checked = data.dias_funcionamento.includes(
+            Number(dia.value)
+        );
+    });
+}
+document.getElementById('config-horarios-form')
+    .addEventListener('submit', async e => {
+
+    e.preventDefault();
+
+    const abertura = document.getElementById('cfg-abertura').value;
+    const fechamento = document.getElementById('cfg-fechamento').value;
+    const inicioAlmoco = document.getElementById('cfg-inicio-almoco').value;
+    const fimAlmoco = document.getElementById('cfg-fim-almoco').value;
+    const intervalo = Number(document.getElementById('cfg-intervalo').value);
+
+    const dias = Array.from(
+        document.querySelectorAll('.cfg-dia:checked')
+    ).map(dia => Number(dia.value));
+
+    if (abertura >= fechamento) {
+        alert("O fechamento deve ser depois da abertura.");
+        return;
+    }
+
+    if (
+        inicioAlmoco >= fimAlmoco ||
+        inicioAlmoco < abertura ||
+        fimAlmoco > fechamento
+    ) {
+        alert("Verifique o horário de almoço.");
+        return;
+    }
+
+    if (dias.length === 0) {
+        alert("Selecione pelo menos um dia de funcionamento.");
+        return;
+    }
+
+    const { data, error } = await db
+        .from('configuracoes_horarios')
+        .update({
+            abertura: abertura,
+            fechamento: fechamento,
+            inicio_almoco: inicioAlmoco,
+            fim_almoco: fimAlmoco,
+            intervalo: intervalo,
+            dias_funcionamento: dias,
+            atualizado_em: new Date().toISOString()
+        })
+        .eq('id', 1)
+        .select('id')
+        .single();
+
+    if (error) {
+        alert("Erro ao salvar: " + error.message);
+        return;
+    }
+
+    alert("Configurações salvas com sucesso!");
+
+    await carregarHorariosDoDia();
+});
     document.getElementById('password-admin-form').addEventListener('submit', e => {
       e.preventDefault();
       const atual = document.getElementById('pass-atual').value;
@@ -2241,8 +2496,31 @@ document.getElementById('brb-arquivo').addEventListener('change', function () {
               <div style="font-size: 0.8rem; color: var(--text-muted);">${ag.servico} · <strong>${infoLocal}</strong> · Status: <strong style="color: var(--gold-light);">${ag.status}</strong></div>
             </div>
             <div style="display: flex; gap: 8px;">
-              <button class="action-pill ok" onclick="confirmarAgendamento(${ag.id})">Confirmar</button>
-              <button class="action-pill del" onclick="liberarHorario(${ag.id})">Liberar</button>
+              ${ag.status === 'Pendente' ? `
+    <button class="action-pill ok"
+        onclick="confirmarAgendamento(${ag.id})">
+        Confirmar
+    </button>
+` : ''}
+
+${ag.status === 'Confirmado' ? `
+    <button class="action-pill ok"
+        onclick="finalizarAgendamento(${ag.id})">
+        Finalizar Atendimento
+    </button>
+` : ''}
+
+${ag.status === 'Finalizado' ? `
+    <span style="color: #4ade80;">
+        ✓ Atendimento realizado
+    </span>
+` : ''}
+              ${['Pendente', 'Confirmado'].includes(ag.status) ? `
+    <button class="action-pill del"
+        onclick="liberarHorario(${ag.id})">
+        Cancelar
+    </button>
+` : ''}
             </div>
           </div>
         `;
@@ -2252,66 +2530,249 @@ document.getElementById('brb-arquivo').addEventListener('change', function () {
     adminDateInput.addEventListener('change', carregarAgendaAdmin);
 
     window.confirmarAgendamento = async function(id) {
-      const { data: ag } = await db.from('agendamentos').select('*').eq('id', id).single();
-      if (!ag) return;
 
-      if (ag.status !== 'Confirmado') {
-        const cliente = ag.cliente_id
-          ? (await db.from('clientes').select('*').eq('id', ag.cliente_id).maybeSingle()).data
-          : await salvarOuBuscarCliente(ag.cliente_nome, ag.cliente_telefone);
+    const { data, error } = await db
+        .from('agendamentos')
+        .update({ status: 'Confirmado' })
+        .eq('id', id)
+        .eq('status', 'Pendente')
+        .select('id')
+        .maybeSingle();
 
-        if (cliente) {
-          let cortesiasAtuais = cliente.cortesias_disponiveis;
-          let pontosAtuais = cliente.pontos;
-
-          if (ag.usou_cortesia && cortesiasAtuais > 0) {
-            cortesiasAtuais -= 1;
-          } else {
-            const somaPontos = pontosAtuais + 1;
-            const ganhas = Math.floor(somaPontos / 10);
-            cortesiasAtuais += ganhas;
-            pontosAtuais = somaPontos % 10;
-          }
-
-          await db.from('clientes').update({
-            cliente_id: undefined,
-            pontos: pontosAtuais,
-            cortesias_disponiveis: cortesiasAtuais,
-            total_atendimentos: cliente.total_atendimentos + 1,
-            atualizado_em: new Date().toISOString()
-          }).eq('id', cliente.id);
-
-          if (!ag.cliente_id) {
-            await db.from('agendamentos').update({ cliente_id: cliente.id }).eq('id', id);
-          }
-        }
-      }
-
-      await db.from('agendamentos').update({ status: 'Confirmado' }).eq('id', id);
-      await carregarAgendaAdmin();
-      await carregarClientesAdmin();
-    };
-
-    window.liberarHorario = async function(id) {
-      if (confirm("Liberar este horario novamente?")) {
-        await db.from('agendamentos').delete().eq('id', id);
-        carregarAgendaAdmin();
-        carregarHorariosDoDia();
-      }
-    };
-
-    // CLIENTES E FIDELIDADE (ADMIN)
-    async function carregarClientesAdmin() {
-      const { data, error } = await db
-        .from('clientes')
-        .select('*')
-        .order('nome', { ascending: true });
-
-      if (error) { console.error(error); return; }
-      todosClientes = data || [];
-      renderizarListaAdminClientes();
+    if (error) {
+        alert("Erro ao confirmar: " + error.message);
+        return;
     }
 
+    if (!data) {
+        alert("Agendamento não está pendente.");
+        return;
+    }
+
+    alert("Agendamento confirmado com sucesso!");
+
+    await carregarAgendaAdmin();
+};
+window.finalizarAgendamento = async function(id) {
+
+    if (!confirm("O cliente realizou o serviço?")) {
+        return;
+    }
+
+    const { data, error } = await db.rpc(
+        'finalizar_atendimento',
+        {
+            p_agendamento_id: id
+        }
+    );
+
+    if (error) {
+        alert("Erro ao finalizar: " + error.message);
+        return;
+    }
+
+    alert(data);
+
+    await carregarAgendaAdmin();
+    await carregarClientesAdmin();
+};
+
+    window.liberarHorario = async function(id) {
+
+    if (!confirm("Deseja cancelar este agendamento?")) {
+        return;
+    }
+
+    const { data, error } = await db
+        .from('agendamentos')
+        .delete()
+        .eq('id', id)
+        .in('status', ['Pendente', 'Confirmado'])
+        .select('id')
+        .maybeSingle();
+
+    if (error) {
+        alert("Erro ao cancelar: " + error.message);
+        return;
+    }
+
+    if (!data) {
+        alert("Este atendimento não pode ser cancelado.");
+        return;
+    }
+
+    alert("Agendamento cancelado com sucesso!");
+
+    await carregarAgendaAdmin();
+    await carregarHorariosDoDia();
+};
+
+    // CLIENTES E FIDELIDADE (ADMIN)
+   async function carregarClientesAdmin() {
+
+    const { data, error } = await db
+        .from('clientes')
+        .select('*')
+        .order('id', { ascending: true });
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const { data: indicacoes, error: erroIndicacoes } = await db
+        .from('indicacoes')
+        .select('*');
+
+    if (erroIndicacoes) {
+        console.error(erroIndicacoes);
+        alert("Erro ao carregar indicações.");
+        return;
+    }
+
+    todosClientes = (data || []).map(c => ({
+
+        ...c,
+
+        indicacoes_pendentes: indicacoes.filter(i =>
+            i.indicador_id === c.id &&
+            i.status === 'pendente'
+        ).length,
+
+        indicacoes_concluidas: indicacoes.filter(i =>
+            i.indicador_id === c.id &&
+            i.status === 'concluida'
+        ).length,
+
+        indicacoes_utilizadas: indicacoes.filter(i =>
+            i.indicador_id === c.id &&
+            i.status === 'utilizada'
+        ).length
+
+    }));
+
+    renderizarListaAdminClientes();
+}
+window.resgatarIndicacao = async function(id, recompensa) {
+
+    const descricao = recompensa === 'servico_gratis'
+        ? 'Serviço Grátis'
+        : 'Desconto de 20%';
+
+    if (!confirm("Confirma a utilização de " + descricao + "?")) {
+        return;
+    }
+
+    const { data, error } = await db.rpc(
+        'resgatar_recompensa_indicacao',
+        {
+            p_cliente_id: id,
+            p_recompensa: recompensa
+        }
+    );
+
+    if (error) {
+        alert("Erro ao resgatar: " + error.message);
+        return;
+    }
+
+    alert(data);
+
+    await carregarClientesAdmin();
+};
+window.copiarCodigoIndicacao = async function(id) {
+    const cliente = todosClientes.find(c => String(c.id) === String(id));
+
+    if (!cliente || !cliente.codigo_indicacao) {
+        alert("Código de indicação indisponível.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(cliente.codigo_indicacao);
+        alert("Código de indicação copiado!");
+    } catch (error) {
+        alert("Não foi possível copiar o código.");
+    }
+};
+function carregarCodigoIndicacao() {
+
+    const parametros = new URLSearchParams(window.location.search);
+
+    const codigo = parametros.get('indicacao');
+
+    if (codigo && /^[A-Fa-f0-9]{32}$/.test(codigo)) {
+
+        document.getElementById('codigo-indicacao').value =
+            codigo.toUpperCase();
+
+    }
+}
+
+carregarCodigoIndicacao();
+function gerarLinkIndicacao(codigo) {
+    return "https://teranbarberstudio.github.io/Teran-barber/?indicacao="
+        + encodeURIComponent(codigo);
+}
+
+window.copiarLinkIndicacao = async function(id) {
+    const cliente = todosClientes.find(
+        c => String(c.id) === String(id)
+    );
+
+    if (!cliente || !cliente.codigo_indicacao) {
+        alert("Código de indicação indisponível.");
+        return;
+    }
+
+    const link = gerarLinkIndicacao(cliente.codigo_indicacao);
+
+    try {
+        await navigator.clipboard.writeText(link);
+        alert("Link de indicação copiado!");
+    } catch (error) {
+        alert("Não foi possível copiar o link.");
+    }
+};
+
+window.compartilharIndicacao = function(id) {
+
+    const cliente = todosClientes.find(
+        c => String(c.id) === String(id)
+    );
+
+    if (!cliente || !cliente.codigo_indicacao) {
+        alert("Código de indicação indisponível.");
+        return;
+    }
+
+    let telefone = limparTelefone(cliente.telefone);
+
+    if (telefone.length === 10 || telefone.length === 11) {
+        telefone = "55" + telefone;
+    }
+
+    if (!/^55\d{10,11}$/.test(telefone)) {
+        alert("Telefone do cliente inválido.");
+        return;
+    }
+
+    const link = gerarLinkIndicacao(cliente.codigo_indicacao);
+
+    const mensagem =
+        "Olá, " + cliente.nome + "! 💈\n\n" +
+        "Participe do programa Indique e Ganhe do Teran Barber Studio!\n\n" +
+        "🎁 Indique 1 amigo e ganhe 20% de desconto.\n\n" +
+        "🎁 Acumule 2 indicações válidas sem utilizar o desconto e ganhe 1 serviço grátis!\n\n" +
+        "Compartilhe seu link exclusivo:\n" +
+        link;
+
+    window.open(
+        "https://wa.me/" + telefone +
+        "?text=" + encodeURIComponent(mensagem),
+        "_blank"
+    );
+};
     function renderizarListaAdminClientes() {
       const termo = (document.getElementById('busca-cliente-admin').value || "").trim().toLowerCase();
       const termoTel = limparTelefone(termo);
@@ -2340,9 +2801,64 @@ document.getElementById('brb-arquivo').addEventListener('change', function () {
               <div style="font-size: 0.8rem; color: var(--text-muted);">
                 Pontos: <strong style="color: var(--gold-light);">${c.pontos}/10</strong> · Atendimentos: <strong>${c.total_atendimentos}</strong>
               </div>
+              <div style="font-size: 0.8rem; margin-top: 8px; color: var(--gold-light); overflow-wrap: anywhere;">
+                 Código de indicação:
+                 <strong>${c.codigo_indicacao || 'Indisponível'}</strong>
+
+                <button class="action-pill edit"
+                   onclick="copiarCodigoIndicacao(${c.id})">
+                   📋 Copiar código
+                </button>
+
+                <button class="action-pill edit"
+                  onclick="copiarLinkIndicacao(${c.id})">
+                  🔗 Copiar link
+                </button>
+
+                <button class="action-pill ok"
+                   onclick="compartilharIndicacao(${c.id})">
+                   📲 Compartilhar
+                </button>
+              </div>
+              <div style="font-size: 0.85rem; margin-top: 10px; color: var(--text-muted);">
+
+    Indicações pendentes:
+    <strong>${c.indicacoes_pendentes || 0}</strong>
+
+    <br>
+
+    Indicações concluídas:
+    <strong style="color: var(--gold-light);">
+        ${c.indicacoes_concluidas || 0}
+    </strong>
+
+    <br>
+
+    Recompensas disponíveis:
+    <strong style="color: #4ade80;">
+        ${(c.indicacoes_concluidas || 0) >= 2
+            ? '1 Serviço Grátis'
+            : (c.indicacoes_concluidas || 0) === 1
+                ? '20% de Desconto'
+                : 'Nenhuma'}
+    </strong>
+
+</div>
+</div>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button class="action-pill ok" onclick="somarPontoManual(${c.id})">+1 Ponto</button>
+              ${(c.indicacoes_concluidas || 0) >= 2 ? `
+    <button class="action-pill ok"
+        onclick="resgatarIndicacao(${c.id}, 'servico_gratis')">
+        🎁 Resgatar Serviço Grátis
+    </button>
+` : (c.indicacoes_concluidas || 0) === 1 ? `
+    <button class="action-pill ok"
+        onclick="resgatarIndicacao(${c.id}, 'desconto_20')">
+        🏷️ Resgatar 20% OFF
+    </button>
+` : ''}
               <button class="action-pill edit" onclick="resgatarCortesiaManual(${c.id})" ${c.cortesias_disponiveis <= 0 ? 'disabled style="opacity:0.45;"' : ''}>Resgatar Cortesia</button>
             </div>
           </div>
@@ -2353,39 +2869,65 @@ document.getElementById('brb-arquivo').addEventListener('change', function () {
     document.getElementById('busca-cliente-admin').addEventListener('input', renderizarListaAdminClientes);
 
     document.getElementById('client-admin-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const nome = document.getElementById('cli-nome').value.trim();
-      const telLimpo = limparTelefone(document.getElementById('cli-telefone').value);
-      const pontosIniciais = Math.min(9, Math.max(0, parseInt(document.getElementById('cli-pontos').value || "0", 10)));
+    e.preventDefault();
 
-      if (telLimpo.length < 8) {
-        alert("Informe um WhatsApp valido com DDD.");
+    const nome = document.getElementById('cli-nome').value.trim();
+    const telLimpo = limparTelefone(document.getElementById('cli-telefone').value);
+    const pontosIniciais = Math.min(9, Math.max(0, parseInt(document.getElementById('cli-pontos').value || "0", 10)));
+    const codigo = document.getElementById('cli-indicacao').value.trim().toUpperCase();
+
+    if (telLimpo.length < 8) {
+        alert("Informe um WhatsApp válido com DDD.");
         return;
-      }
+    }
 
-      const { data: existente } = await db.from('clientes').select('*').eq('telefone', telLimpo).maybeSingle();
+    try {
+        const { data: existente, error: erroBusca } = await db
+            .from('clientes')
+            .select('*')
+            .eq('telefone', telLimpo)
+            .maybeSingle();
 
-      if (existente) {
-        await db.from('clientes').update({
-          nome: nome,
-          pontos: pontosIniciais,
-          atualizado_em: new Date().toISOString()
-        }).eq('id', existente.id);
-      } else {
-        await db.from('clientes').insert([{
-          nome: nome,
-          telefone: telLimpo,
-          pontos: pontosIniciais,
-          cortesias_disponiveis: 0,
-          total_atendimentos: 0
-        }]);
-      }
+        if (erroBusca) throw erroBusca;
 
-      e.target.reset();
-      document.getElementById('cli-pontos').value = "0";
-      await carregarClientesAdmin();
-    });
+        if (existente) {
 
+            if (codigo) {
+                alert("Apenas novos clientes podem receber uma indicação.");
+                return;
+            }
+
+            const { error } = await db.from('clientes').update({
+                nome: nome,
+                pontos: pontosIniciais,
+                atualizado_em: new Date().toISOString()
+            }).eq('id', existente.id);
+
+            if (error) throw error;
+
+        } else {
+
+            const { error } = await db.rpc('cadastrar_cliente_indicacao', {
+                p_nome: nome,
+                p_telefone: telLimpo,
+                p_pontos: pontosIniciais,
+                p_codigo: codigo
+            });
+
+            if (error) throw error;
+        }
+
+        e.target.reset();
+        document.getElementById('cli-pontos').value = "0";
+
+        await carregarClientesAdmin();
+
+        alert("Cliente salvo com sucesso!");
+
+    } catch (error) {
+        alert("Erro ao salvar cliente: " + error.message);
+    }
+});
     window.somarPontoManual = async function(id) {
       const cli = todosClientes.find(item => item.id === id);
       if (!cli) return;
