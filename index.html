@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teran Barber Studio · Agendamento e Estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-base: #e2e8f0;
+      --bg-surface: #f8fafc;
+      --bg-elevated: #ffffff;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(15, 23, 42, 0.35);
+      --gold: #334155;
+      --gold-light: #0f172a;
+      --gold-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --success: #059669;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.65), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(255, 255, 255, 0.5), transparent 45%);
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 82px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      object-fit: contain;
+    }
+
+    .brand-text {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #0f172a; }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      transition: transform 0.2s, filter 0.2s;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.15); }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-outline:hover { border-color: #0f172a; transform: translateY(-2px); }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.9rem;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .hero h1 span {
+      color: #475569;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .social-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-card-info {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .hero-card-info span { color: var(--text-muted); }
+    .hero-card-info strong { color: #0f172a; }
+
+    /* FAIXA DE DESTAQUES */
+    .brand-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand-pill strong { display: block; font-size: 0.92rem; color: var(--text-main); }
+    .brand-pill span { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* SECOES */
+    section { padding: 52px 0; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.95rem;
+      color: #0f172a;
+    }
+
+    /* FILTRO DE CATEGORIAS */
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cat-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--gold-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* SERVICOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .service-img-box {
+      height: 225px;
+      background: #cbd5e1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(1.22);
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover .service-img-box img {
+      transform: scale(1.28);
+    }
+
+    .service-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .service-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .price-box { display: flex; flex-direction: column; }
+    .price-prefix { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .price-tag { font-size: 1.05rem; font-weight: 800; color: #0f172a; line-height: 1.2; }
+
+    .select-srv-btn {
+      background: #0f172a;
+      border: 1px solid #0f172a;
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .select-srv-btn:hover { background: #334155; }
+
+    /* GALERIA DE CORTES e REEL */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      height: 290px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.26);
+      transition: transform 0.35s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.32);
+    }
+
+    .portfolio-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 16px 14px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 15%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .portfolio-caption strong {
+      font-size: 0.92rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .portfolio-caption span {
+      font-size: 0.75rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* CARD DO REEL */
+    .reel-showcase {
+      margin-top: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .reel-embed-wrap {
+      display: flex;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    /* SECAO ATENDIMENTO EM DOMICILIO */
+    .home-service-box {
+      background: linear-gradient(145deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .home-reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .home-reel-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .home-reel-footer {
+      width: 100%;
+      padding-top: 12px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    /* AGENDA */
+    .booking-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .slot-btn {
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s;
+    }
+
+    .slot-btn small { font-size: 0.68rem; font-weight: 600; }
+    .slot-btn.free small { color: var(--success); }
+    .slot-btn.free:hover { border-color: #0f172a; background: #f1f5f9; }
+
+    .slot-btn.selected {
+      background: var(--gold-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .slot-btn.selected small { color: #e2e8f0; }
+
+    .slot-btn.busy {
+      background: rgba(220, 38, 38, 0.08);
+      border-color: rgba(220, 38, 38, 0.28);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .slot-btn.busy small { color: var(--danger); }
+
+    .location-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .loc-option {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .loc-option.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .fidelidade-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .fidelidade-box.vip {
+      border-color: #0f172a;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .cortesia-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .cortesia-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0f172a;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group label { font-size: 0.83rem; color: var(--text-main); font-weight: 600; }
+
+    .form-group input, .form-group select {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-group input[type="file"] {
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #0f172a;
+    }
+
+    /* BANNER DIVULGACAO */
+    .share-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .share-banner h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; margin-bottom: 6px; color: #0f172a; }
+    .share-banner p { color: var(--text-muted); font-size: 0.92rem; max-width: 560px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 36px 0;
+      margin-top: 48px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-logo {
+      height: 44px;
+      background: #ffffff;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .admin-btn-footer {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-left: 12px;
+      opacity: 0.7;
+    }
+
+    .admin-btn-footer:hover { opacity: 1; color: #0f172a; }
+
+    /* MODAL ADMIN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 28px 16px;
+    }
+
+    .modal-backdrop.open { display: block; }
+
+    .admin-card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .admin-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row-left { display: flex; align-items: center; gap: 12px; }
+
+    .admin-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg-base);
+    }
+
+    .badge-cortesia {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.4);
+      margin-left: 6px;
+    }
+
+    .action-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .action-pill.edit { color: #0f172a; border-color: #0f172a; }
+    .action-pill.ok { color: var(--success); border-color: rgba(5, 150, 105, 0.4); }
+    .action-pill.del { color: var(--danger); border-color: rgba(220, 38, 38, 0.4); }
+
+    @media (max-width: 920px) {
+      .hero, .booking-box, .brand-strip, .reel-showcase, .home-reels-grid, .admin-grid-3 { grid-template-columns: 1fr; }
+      .services-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links a:not(.btn-gold) { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+      .slots-grid { grid-template-columns: repeat(3, 1fr); }
+      .admin-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="brand-box">
+          <img src="img/logo.jpg" alt="Teran Barber Studio" class="brand-logo-img">
+          <div>
+            <div class="brand-text" id="marca-topo">TERAN BARBER</div>
+            <span class="brand-sub">STUDIO</span>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#servicos">Servicos</a>
+          <a href="#galeria">Cortes</a>
+          <a href="#domicilio">Domicilio</a>
+          <a href="#agenda">Agendar</a>
+          <a href="#agenda" class="btn-gold">Agendar Agora</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="badge-top" id="marca-badge">★ TERAN BARBER STUDIO · NO STUDIO OU EM DOMICILIO</div>
+        <h1>Precisão no corte, <span>estilo e atendimento exclusivo.</span></h1>
+        <p>
+          Escolha seu barbeiro, o serviço e o local de atendimento (no studio ou em domicilio). Veja os horários livres na hora e confirme direto no WhatsApp.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#agenda" class="btn-gold">Escolher Barbeiro e Horario</a>
+          <button type="button" class="btn-outline" onclick="irParaDomicilio()">🏠 Agendar em Domicilio</button>
+        </div>
+
+        <!-- REDES SOCIAIS -->
+        <div class="social-bar" id="redes">
+          <a href="#" target="_blank" class="btn-outline" id="link-whatsapp-topo">💬 WhatsApp</a>
+          <a href="#" target="_blank" class="btn-outline" id="link-instagram">📸 Instagram</a>
+          <button type="button" class="btn-outline" id="btn-compartilhar-hero">📤 Indicar Studio</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="img/corte1.jpg" alt="Atendimento Teran Barber Studio">
+        <div class="hero-card-info">
+          <div>
+            <span>Modalidades</span><br>
+            <strong>Studio e Domicilio</strong>
+          </div>
+          <div style="text-align: right;">
+            <span>Perfil Oficial</span><br>
+            <strong id="marca-arroba">@teranbarberstudio</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES DA MARCA -->
+    <div class="brand-strip">
+      <div class="brand-pill">
+        <span>💈</span>
+        <div>
+          <strong>Escolha Seu Barbeiro</strong>
+          <span>Profissionais a disposição na agenda</span>
+        </div>
+      </div>
+      <div class="brand-pill">
+        <span>✂️</span>
+        <div>
+          <strong>Fidelidade 10 = 1 Cortesia</strong>
+          <span>A cada 10 cortes, 1 serviço grátis</span>
+        </div>
+      </div>
+      <div class="brand-pill">
+        <span>💬</span>
+        <div>
+          <strong>Confirmação no WhatsApp</strong>
+          <span>Valores iniciais confirmados na conversa</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATALOGO DE SERVICOS -->
+    <section id="servicos">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">// Catalogo · Valores Iniciais</span>
+          <h2>Nossos Serviços</h2>
+        </div>
+        <div class="cat-tabs" id="category-tabs"></div>
+      </div>
+
+      <div class="services-grid" id="services-container"></div>
+    </section>
+
+    <!-- GALERIA DE CORTES REALIZADOS e REEL -->
+    <section id="galeria">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">// Portfolio Real · No Studio</span>
+          <h2>Cortes e Trabalhos Realizados</h2>
+        </div>
+        <a href="#agenda" class="btn-outline">Agendar No Studio →</a>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte3.jpg" alt="Degrade Navalhado com Risco">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Degrade Navalhado com Risco</strong>
+              <span>Acabamento preciso</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte4.jpg" alt="Mid Fade Texturizado">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Mid Fade e Textura</strong>
+              <span>Disfarce limpo</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte5.jpg" alt="Platinado + Disfarce">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Platinado / Nevou + Corte</strong>
+              <span>Quimica e Visagismo</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte6.jpg" alt="Freestyle na Nuca">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Freestyle / Desenho na Nuca</strong>
+              <span>Arte na navalha</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte7.jpg" alt="Tranca Nago Masculina">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Tranca Nago Desenhada</strong>
+              <span>Simetria e definicao</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+
+        <div class="portfolio-item" onclick="document.getElementById('agenda').scrollIntoView({behavior:'smooth'})">
+          <img src="img/corte8.jpg" alt="Taper Fade Texturizado">
+          <div class="portfolio-caption">
+            <div>
+              <strong>Taper Fade Texturizado</strong>
+              <span>Volume e movimento</span>
+            </div>
+            <span class="select-srv-btn">Agendar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIDEO REEL EM DESTAQUE (STUDIO) -->
+      <div class="reel-showcase">
+        <div>
+          <span class="section-kicker">// Em Video · Reels Oficial</span>
+          <h3 style="font-family: 'Cinzel', serif; font-size: 1.55rem; margin-bottom: 12px;">Veja o Resultado na Pratica</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+            Acompanhe de perto o acabamento, a transição do degradê e o padrão de atendimento do Teran Barber Studio direto no nosso video.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="https://www.instagram.com/reel/DUmE4NeDaLM/?dmpr=MWpsaXhub29pYXQwMA==" target="_blank" class="btn-gold">
+              ▶ Assistir Reel Completo
+            </a>
+            <a href="#agenda" class="btn-outline">Marcar Horario</a>
+          </div>
+        </div>
+
+        <div class="reel-embed-wrap">
+          <blockquote
+            class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/reel/DUmE4NeDaLM/"
+            data-instgrm-version="14"
+            style="background:#09090b; border:0; border-radius:12px; margin:0; max-width:360px; width:100%;">
+            <div style="padding:24px; text-align:center;">
+              <a href="https://www.instagram.com/reel/DUmE4NeDaLM/?dmpr=MWpsaXhub29pYXQwMA==" target="_blank" class="btn-gold">
+                🎬 Abrir Reel no Instagram
+              </a>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATENDIMENTO EM DOMICILIO (3 POSTS/REELS REAIS) -->
+    <section id="domicilio">
+      <div class="home-service-box">
+        <div class="section-header" style="margin-bottom: 14px;">
+          <div>
+            <span class="section-kicker">// Conforto e Exclusividade</span>
+            <h2>Atendimento em Domicilio</h2>
+          </div>
+          <button type="button" class="btn-gold" onclick="irParaDomicilio()">🏠 Agendar em Domicilio Agora</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.96rem; max-width: 720px;">
+          Levamos toda a estrutura e precisão do <strong style="color: var(--gold-light);">Teran Barber Studio</strong> até a sua casa, condominio ou evento. Confira atendimentos reais realizados em domicilio:
+        </p>
+
+        <div class="home-reels-grid">
+          <!-- ITEM 1 -->
+          <div class="home-reel-card">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/p/DTLUXg4DazO/"
+              data-instgrm-version="14"
+              style="background:#09090b; border:0; border-radius:10px; margin:0; width:100%;">
+              <div style="padding:20px; text-align:center;">
+                <a href="https://www.instagram.com/p/DTLUXg4DazO/?gwpx=MTRrOGc2cmtsaXY1cg==" target="_blank" class="btn-outline">📸 Ver Post no Instagram</a>
+              </div>
+            </blockquote>
+            <div class="home-reel-footer">
+              <span style="color: var(--gold-light); font-weight: 700;">🏠 Em Domicilio #1</span>
+              <a href="https://www.instagram.com/p/DTLUXg4DazO/?gwpx=MTRrOGc2cmtsaXY1cg==" target="_blank" style="color: var(--text-muted); text-decoration: none;">Abrir ↗</a>
+            </div>
+          </div>
+
+          <!-- ITEM 2 -->
+          <div class="home-reel-card">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DU_vwypDcWc/"
+              data-instgrm-version="14"
+              style="background:#09090b; border:0; border-radius:10px; margin:0; width:100%;">
+              <div style="padding:20px; text-align:center;">
+                <a href="https://www.instagram.com/reel/DU_vwypDcWc/?fqnt=MTk4Y3hqYWE5a3Zpcw==" target="_blank" class="btn-outline">🎬 Ver Reel no Instagram</a>
+              </div>
+            </blockquote>
+            <div class="home-reel-footer">
+              <span style="color: var(--gold-light); font-weight: 700;">🏠 Em Domicilio #2</span>
+              <a href="https://www.instagram.com/reel/DU_vwypDcWc/?fqnt=MTk4Y3hqYWE5a3Zpcw==" target="_blank" style="color: var(--text-muted); text-decoration: none;">Abrir ↗</a>
+            </div>
+          </div>
+
+          <!-- ITEM 3 -->
+          <div class="home-reel-card">
+            <blockquote
+              class="instagram-media"
+              data-instgrm-permalink="https://www.instagram.com/reel/DSYVCWAkh-y/"
+              data-instgrm-version="14"
+              style="background:#09090b; border:0; border-radius:10px; margin:0; width:100%;">
+              <div style="padding:20px; text-align:center;">
+                <a href="https://www.instagram.com/reel/DSYVCWAkh-y/?gwpx=MWFibmZyM2wyeGRpaw==" target="_blank" class="btn-outline">🎬 Ver Reel no Instagram</a>
+              </div>
+            </blockquote>
+            <div class="home-reel-footer">
+              <span style="color: var(--gold-light); font-weight: 700;">🏠 Em Domicilio #3</span>
+              <a href="https://www.instagram.com/reel/DSYVCWAkh-y/?gwpx=MWFibmZyM2wyeGRpaw==" target="_blank" style="color: var(--text-muted); text-decoration: none;">Abrir ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section id="agenda">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">// Agenda Online</span>
+          <h2>Escolha Barbeiro, Dia e Horario</h2>
+        </div>
+      </div>
+
+      <div class="booking-box">
+        <div>
+          <div class="form-group">
+            <label for="booking-barber">1. Escolha o barbeiro:</label>
+            <select id="booking-barber"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-date">2. Escolha o dia:</label>
+            <input type="date" id="booking-date">
+          </div>
+
+          <label style="font-size: 0.83rem; color: var(--text-muted); font-weight: 600;">
+3. Toque em um horario livre para este barbeiro:
+          </label>
+          <div class="slots-grid" id="slots-container"></div>
+        </div>
+
+        <form id="booking-form">
+          <h3 style="margin-bottom: 14px; color: var(--gold-light);">4. Detalhes e WhatsApp</h3>
+
+          <div class="form-group">
+            <label>Onde prefere o atendimento? *</label>
+            <div class="location-toggle">
+              <button type="button" class="loc-option active" id="opt-barbearia" onclick="definirLocal('Na Barbearia')">✂️ No Studio</button>
+              <button type="button" class="loc-option" id="opt-domicilio" onclick="definirLocal('Em Domicilio')">🏠 Em Domicilio</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="grupo-endereco" style="display: none;">
+            <label>Endereco / Bairro para Atendimento em Domicilio *</label>
+            <input type="text" id="client-address" placeholder="Ex: Rua X, n 120 - Jacarepagua">
+          </div>
+
+          <div class="form-group">
+            <label>Servico (valores a partir) *</label>
+            <select id="booking-service" required></select>
+          </div>
+
+          <div class="form-group">
+            <label>Barbeiro, Dia e Horario *</label>
+            <input type="text" id="booking-slot-display" placeholder="Selecione um horario livre ao lado" readonly required>
+          </div>
+
+          <div class="form-group">
+            <label>Seu Nome *</label>
+            <input type="text" id="client-name" placeholder="Ex: Lucas" required>
+          </div>
+
+          <div class="form-group">
+            <label>Seu WhatsApp *</label>
+            <input type="tel" id="client-phone" placeholder="(21) 99999-9999" required>
+          </div>
+
+          <div class="fidelidade-box" id="fidelidade-status">
+            Digite seu WhatsApp para consultar seus pontos (10 pontos = 1 servico de cortesia).
+            <div id="area-usar-cortesia" style="display: none;">
+              <label class="cortesia-check">
+                <input type="checkbox" id="usar-cortesia-chk">
+                <span>Usar 1 servico de cortesia disponivel neste agendamento</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; margin-top: 6px;">
+            💬 Perguntar Disponibilidade e Valor no WhatsApp
+          </button>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
+- Valores exibidos sao iniciais ("a partir de") e podem variar conforme o local ou detalhes do servico.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- DIVULGACAO DA MARCA -->
+    <section>
+      <div class="share-banner">
+        <div>
+          <span class="section-kicker">// Espalhe a Marca</span>
+          <h3>Curtiu o atendimento? Indique para um amigo!</h3>
+          <p>Envie o link do Teran Barber Studio no WhatsApp ou copie para compartilhar nas suas redes e ajudar a marca a crescer.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn-gold" id="btn-share-whatsapp">📲 Enviar no WhatsApp</button>
+          <button type="button" class="btn-outline" id="btn-copy-link">🔗 Copiar Link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div><img src="img/logo.jpg" alt="Teran Barber Studio" class="footer-logo"></div>
+      <span id="footer-brand">TERAN BARBER STUDIO</span> · Todos os direitos reservados · 2026
+      <button class="admin-btn-footer" id="open-admin-btn">🔒 Admin</button>
+    </div>
+  </footer>
+
+  <!-- PAINEL DE ADMINISTRACAO (SENHA INICIAL: 1512) -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="admin-card">
+      <div class="admin-top">
+        <div>
+          <span class="section-kicker">// Painel do Barbeiro</span>
+          <h3>Administracao — Teran Barber Studio</h3>
+        </div>
+        <button class="btn-outline" id="close-admin-btn">Fechar ✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="cat-btn active" id="tab-admin-servicos">✂ Servicos</button>
+        <button class="cat-btn" id="tab-admin-barbeiros">💈 Barbeiros</button>
+        <button class="cat-btn" id="tab-admin-agenda">📅 Horarios Agendados</button>
+        <button class="cat-btn" id="tab-admin-clientes">⭐ Clientes e Fidelidade</button>
+        <button class="cat-btn" id="tab-admin-senha">🔑 Alterar Senha</button>
+      </div>
+
+      <!-- ABA 1: SERVICOS -->
+      <div id="pane-admin-servicos">
+        <form id="service-admin-form" style="background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;">
+          <h4 id="form-service-title" style="color: var(--gold-light); margin-bottom: 14px;">+ Cadastrar Novo Servico</h4>
+          <input type="hidden" id="edit-service-id">
+
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label>Categoria *</label>
+              <input type="text" id="srv-categoria" placeholder="Ex: Cabelo, Barba, Trancas, Quimica" required>
+            </div>
+            <div class="form-group">
+              <label>Nome do Servico *</label>
+              <input type="text" id="srv-nome" placeholder="Ex: Tranca Nago" required>
+            </div>
+            <div class="form-group">
+              <label>Preco Inicial — A partir de (R$) *</label>
+              <input type="number" step="0.01" id="srv-preco" placeholder="45.00" required>
+            </div>
+            <div class="form-group">
+              <label for="srv-arquivo">Escolher Foto do Dispositivo</label>
+              <input type="file" id="srv-arquivo" accept="image/*">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="srv-foto">Link da Foto ou Caminho Local (opcional se escolher arquivo)</label>
+            <input type="text" id="srv-foto" placeholder="Preenchido automaticamente ao enviar foto ou ex: img/corte3.jpg">
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 8px;">
+            <button type="submit" class="btn-gold" id="save-service-btn">Salvar Servico</button>
+            <button type="button" class="btn-outline" id="cancel-edit-btn" style="display: none;">Cancelar Edicao</button>
+          </div>
+        </form>
+
+        <h4 style="margin-bottom: 12px;">Servicos Cadastrados</h4>
+        <div id="admin-services-list"></div>
+      </div>
+
+      <!-- ABA 2: BARBEIROS -->
+      <div id="pane-admin-barbeiros" style="display: none;">
+        <form id="barber-admin-form" style="background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;">
+          <h4 style="color: var(--gold-light); margin-bottom: 14px;">+ Adicionar Barbeiro</h4>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label>Nome do Barbeiro *</label>
+              <input type="text" id="brb-nome" placeholder="Ex: Rafael" required>
+            </div>
+            <div class="form-group">
+              <label>Especialidade</label>
+              <input type="text" id="brb-esp" placeholder="Ex: Degrade, Barba e Combo">
+            </div>
+          </div>
+          <button type="submit" class="btn-gold">Adicionar Barbeiro</button>
+        </form>
+
+        <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
+        <div id="admin-barbers-list"></div>
+      </div>
+
+      <!-- ABA 3: AGENDA -->
+      <div id="pane-admin-agenda" style="display: none;">
+        <div class="form-group" style="max-width: 260px;">
+          <label>Filtrar por Dia:</label>
+          <input type="date" id="admin-filter-date">
+        </div>
+        <div id="admin-bookings-list"></div>
+      </div>
+
+      <!-- ABA 4: CLIENTES E FIDELIDADE -->
+      <div id="pane-admin-clientes" style="display: none;">
+        <form id="client-admin-form" style="background: var(--bg-elevated); padding: 20px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 24px;">
+          <h4 style="color: var(--gold-light); margin-bottom: 14px;">+ Cadastrar ou Atualizar Cliente (10 pontos = 1 cortesia)</h4>
+          <div class="admin-grid-3">
+            <div class="form-group">
+              <label>Nome do Cliente *</label>
+              <input type="text" id="cli-nome" placeholder="Ex: Lucas Silva" required>
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Telefone *</label>
+              <input type="tel" id="cli-telefone" placeholder="(21) 99999-9999" required>
+            </div>
+            <div class="form-group">
+              <label>Pontos Iniciais (0 a 9)</label>
+              <input type="number" id="cli-pontos" min="0" max="9" value="0">
+            </div>
+          </div>
+          <button type="submit" class="btn-gold">Salvar Cliente</button>
+        </form>
+
+        <div class="form-group" style="max-width: 340px;">
+          <label for="busca-cliente-admin">Buscar cliente por nome ou WhatsApp:</label>
+          <input type="text" id="busca-cliente-admin" placeholder="Digite nome ou numero">
+        </div>
+
+        <h4 style="margin-bottom: 12px;">Clientes Cadastrados</h4>
+        <div id="admin-clients-list"></div>
+      </div>
+
+      <!-- ABA 5: ALTERAR SENHA -->
+      <div id="pane-admin-senha" style="display: none;">
+        <form id="password-admin-form" style="background: var(--bg-elevated); padding: 22px; border-radius: 14px; border: 1px solid var(--border); max-width: 480px;">
+          <h4 style="color: var(--gold-light); margin-bottom: 14px;">🔑 Alterar Senha de Acesso</h4>
+
+          <div class="form-group">
+            <label for="pass-atual">Senha Atual *</label>
+            <input type="password" id="pass-atual" placeholder="Digite a senha atual" required>
+          </div>
+
+          <div class="form-group">
+            <label for="pass-nova">Nova Senha *</label>
+            <input type="password" id="pass-nova" minlength="4" placeholder="Minimo 4 caracteres" required>
+          </div>
+
+          <div class="form-group">
+            <label for="pass-confirmar">Confirmar Nova Senha *</label>
+            <input type="password" id="pass-confirmar" minlength="4" placeholder="Repita a nova senha" required>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+            <button type="submit" class="btn-gold">Salvar Nova Senha</button>
+            <button type="button" class="btn-outline" id="reset-pass-btn">Restaurar Padrao (1512)</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script oficial de embed do Instagram -->
+  <script async src="//www.instagram.com/embed.js"></script>
+
+  <script>
+    const NOME_MARCA = "TERAN BARBER STUDIO";
+    const ARROBA_MARCA = "@teranbarberstudio";
+    const SUPABASE_URL = "https://jgcpwabieajoyngjmjen.supabase.co/rest/v1/";
+    const SUPABASE_ANON_KEY = "sb_publishable_p2Cn_jabsDoNYkgUTix9HQ_3DUucdaB";
+    const BUCKET_FOTOS = "fotos-servicos";
+    const WHATSAPP_BARBEARIA = "5521971161312"; // +55 21 97116-1312
+    const INSTAGRAM_BARBEARIA = "https://www.instagram.com/geraldoteran_oficial/";
+
+    const SENHA_PADRAO = "1512";
+    const STORAGE_KEY_SENHA = "teran_admin_pass";
+
+    function obterSenhaAdmin() {
+      return localStorage.getItem(STORAGE_KEY_SENHA) || SENHA_PADRAO;
+    }
+
+    function salvarSenhaAdmin(novaSenha) {
+      localStorage.setItem(STORAGE_KEY_SENHA, novaSenha);
+    }
+
+    function limparTelefone(tel) {
+      return (tel || "").replace(/\D/g, "");
+    }
+
+    const HORARIOS_PADRAO = [
+      "09:00", "10:00", "11:00", "12:00",
+      "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"
+    ];
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('marca-badge').textContent = `★ ${NOME_MARCA} · NO STUDIO OU EM DOMICILIO`;
+    document.getElementById('marca-arroba').textContent = ARROBA_MARCA;
+    document.getElementById('footer-brand').textContent = NOME_MARCA;
+
+    const msgBoasVindasWpp = encodeURIComponent(
+      `Ola! Vim pela agenda do *${NOME_MARCA}* e gostaria de falar com o barbeiro.`
+    );
+    document.getElementById('link-whatsapp-topo').href = `https://wa.me/${WHATSAPP_BARBEARIA}?text=${msgBoasVindasWpp}`;
+    document.getElementById('link-instagram').href = INSTAGRAM_BARBEARIA;
+
+    let tipoAtendimentoAtual = "Na Barbearia";
+
+    window.definirLocal = function(tipo) {
+      tipoAtendimentoAtual = tipo;
+      const optBarb = document.getElementById('opt-barbearia');
+      const optDom = document.getElementById('opt-domicilio');
+      const grupoEnd = document.getElementById('grupo-endereco');
+      const inputEnd = document.getElementById('client-address');
+
+      if (tipo === 'Em Domicilio') {
+        optDom.classList.add('active');
+        optBarb.classList.remove('active');
+        grupoEnd.style.display = 'flex';
+        inputEnd.required = true;
+      } else {
+        optBarb.classList.add('active');
+        optDom.classList.remove('active');
+        grupoEnd.style.display = 'none';
+        inputEnd.required = false;
+        inputEnd.value = "";
+      }
+    };
+
+    window.irParaDomicilio = function() {
+      definirLocal('Em Domicilio');
+      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('client-address').focus(), 600);
+    };
+
+    function compartilharMarcaWhatsApp() {
+      const urlAtual = window.location.href;
+      const texto = encodeURIComponent(
+        `Fala! Olha a agenda online do *${NOME_MARCA}* (${ARROBA_MARCA}):\n` +
+        `Escolha seu barbeiro, o servico e o horario livre e confirme direto no WhatsApp 👇\n${urlAtual}`
+      );
+      window.open(`https://wa.me/?text=${texto}`, '_blank');
+    }
+
+    document.getElementById('btn-compartilhar-hero').addEventListener('click', compartilharMarcaWhatsApp);
+    document.getElementById('btn-share-whatsapp').addEventListener('click', compartilharMarcaWhatsApp);
+
+    document.getElementById('btn-copy-link').addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        alert(`Link do ${NOME_MARCA} copiado!`);
+      });
+    });
+
+    let todosServicos = [];
+    let todosBarbeiros = [];
+    let todosClientes = [];
+    let categoriaAtiva = "Todas";
+    let horarioSelecionado = "";
+    let clienteAtualAgenda = null;
+
+    const hojeISO = new Date().toISOString().split('T')[0];
+    const barberSelect = document.getElementById('booking-barber');
+    const dateInput = document.getElementById('booking-date');
+    const adminDateInput = document.getElementById('admin-filter-date');
+    dateInput.value = hojeISO;
+    dateInput.min = hojeISO;
+    adminDateInput.value = hojeISO;
+
+    async function consultarFidelidadePorTelefone() {
+      const telLimpo = limparTelefone(document.getElementById('client-phone').value);
+      const box = document.getElementById('fidelidade-status');
+      const areaCortesia = document.getElementById('area-usar-cortesia');
+      const chkCortesia = document.getElementById('usar-cortesia-chk');
+
+      clienteAtualAgenda = null;
+      chkCortesia.checked = false;
+      areaCortesia.style.display = 'none';
+      box.classList.remove('vip');
+
+      if (telLimpo.length < 8) {
+        box.firstChild.textContent = "Digite seu WhatsApp para consultar seus pontos (10 pontos = 1 servico de cortesia).";
+        return;
+      }
+
+      const { data } = await db
+        .from('clientes')
+        .select('*')
+        .eq('telefone', telLimpo)
+        .maybeSingle();
+
+      if (!data) {
+        box.firstChild.textContent = "Novo cliente: ao confirmar seu 1o atendimento, voce comeca a acumular pontos (10 pontos = 1 cortesia).";
+        return;
+      }
+
+      clienteAtualAgenda = data;
+      const faltam = Math.max(0, 10 - data.pontos);
+
+      if (data.cortesias_disponiveis > 0) {
+        box.classList.add('vip');
+        box.firstChild.textContent = `Cliente ${data.nome}: ${data.pontos}/10 pontos · ${data.cortesias_disponiveis} cortesia(s) disponivel(is)!`;
+        areaCortesia.style.display = 'block';
+      } else {
+        box.firstChild.textContent = `Cliente ${data.nome}: ${data.pontos}/10 pontos (faltam ${faltam} para ganhar 1 servico de cortesia).`;
+      }
+    }
+
+    document.getElementById('client-phone').addEventListener('blur', consultarFidelidadePorTelefone);
+
+    async function salvarOuBuscarCliente(nome, telefone) {
+      const telLimpo = limparTelefone(telefone);
+      const nomeLimpo = (nome || "").trim();
+      if (!telLimpo) return null;
+
+      const { data: existente } = await db
+        .from('clientes')
+        .select('*')
+        .eq('telefone', telLimpo)
+        .maybeSingle();
+
+      if (existente) {
+        const { data: atualizado } = await db
+          .from('clientes')
+          .update({
+            nome: nomeLimpo || existente.nome,
+            atualizado_em: new Date().toISOString()
+          })
+          .eq('id', existente.id)
+          .select()
+          .single();
+        return atualizado;
+      }
+
+      const { data: criado, error } = await db
+        .from('clientes')
+        .insert([{
+          nome: nomeLimpo || 'Cliente',
+          telefone: telLimpo,
+          pontos: 0,
+          cortesias_disponiveis: 0,
+          total_atendimentos: 0
+        }])
+        .select()
+        .single();
+
+      if (error) { console.error(error); return null; }
+      return criado;
+    }
+
+    async function carregarBarbeiros() {
+      const { data, error } = await db.from('barbeiros').select('*').order('id', { ascending: true });
+      if (error) { console.error(error); return; }
+      todosBarbeiros = (data && data.length > 0) ? data : [{ id: 1, nome: 'Teran', especialidade: 'Corte, Barba e Visagismo' }];
+
+      barberSelect.innerHTML = todosBarbeiros.map(b =>
+        `<option value="${b.nome}">${b.nome}${b.especialidade ? ` — ${b.especialidade}` : ''}</option>`
+      ).join('');
+
+      renderizarListaAdminBarbeiros();
+      await carregarHorariosDoDia();
+    }
+
+    barberSelect.addEventListener('change', carregarHorariosDoDia);
+
+    async function carregarServicos() {
+      const { data, error } = await db.from('servicos').select('*').order('id', { ascending: true });
+      if (error) { console.error(error); return; }
+      todosServicos = data || [];
+      renderizarCategorias();
+      renderizarCardsServicos();
+      preencherSelectServicos();
+      renderizarListaAdminServicos();
+    }
+
+    function renderizarCategorias() {
+      const tabs = document.getElementById('category-tabs');
+      const categorias = ["Todas", ...new Set(todosServicos.map(s => s.categoria))];
+      tabs.innerHTML = categorias.map(cat => `
+        <button class="cat-btn ${cat === categoriaAtiva ? 'active' : ''}" onclick="filtrarCategoria('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    window.filtrarCategoria = function(cat) {
+      categoriaAtiva = cat;
+      renderizarCategorias();
+      renderizarCardsServicos();
+    };
+
+    function renderizarCardsServicos() {
+      const container = document.getElementById('services-container');
+      const filtrados = categoriaAtiva === "Todas"
+        ? todosServicos
+        : todosServicos.filter(s => s.categoria === categoriaAtiva);
+
+      const fotosPadrao = ["img/corte3.jpg", "img/corte4.jpg", "img/corte5.jpg", "img/corte6.jpg", "img/corte7.jpg", "img/corte8.jpg"];
+
+      container.innerHTML = filtrados.map((s, idx) => {
+        const fotoUrl = s.foto || fotosPadrao[idx % fotosPadrao.length];
+        const precoFmt = Number(s.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const valorSelect = `${s.nome} (a partir de ${precoFmt})`;
+        return `
+          <article class="service-card">
+            <div class="service-img-box">
+              <span class="service-cat-tag">${s.categoria}</span>
+              <img src="${fotoUrl}" alt="${s.nome}">
+            </div>
+            <div class="service-body">
+              <h3>${s.nome}</h3>
+              <div class="service-footer">
+                <div class="price-box">
+                  <span class="price-prefix">A partir de</span>
+                  <span class="price-tag">${precoFmt}</span>
+                </div>
+                <button class="select-srv-btn" onclick="escolherServico('${valorSelect}')">Agendar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function preencherSelectServicos() {
+      const select = document.getElementById('booking-service');
+      select.innerHTML = todosServicos.map(s => {
+        const precoFmt = Number(s.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const texto = `${s.nome} (a partir de ${precoFmt})`;
+        return `<option value="${texto}">${texto}</option>`;
+      }).join('');
+    }
+
+    window.escolherServico = function(textoServico) {
+      document.getElementById('booking-service').value = textoServico;
+      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    async function carregarHorariosDoDia() {
+      const dataEscolhida = dateInput.value;
+      const barbeiroEscolhido = barberSelect.value;
+      horarioSelecionado = "";
+      document.getElementById('booking-slot-display').value = "";
+
+      const { data: ocupados, error } = await db
+        .from('agendamentos')
+        .select('horario, status')
+        .eq('data', dataEscolhida)
+        .eq('barbeiro_nome', barbeiroEscolhido);
+
+      if (error) { console.error(error); return; }
+
+      const mapaOcupados = {};
+      (ocupados || []).forEach(item => { mapaOcupados[item.horario] = item.status; });
+
+      document.getElementById('slots-container').innerHTML = HORARIOS_PADRAO.map(hora => {
+        if (mapaOcupados[hora]) {
+          return `<button type="button" class="slot-btn busy" disabled><span>${hora}</span><small>Ocupado</small></button>`;
+        }
+        return `<button type="button" class="slot-btn free" onclick="selecionarHorario(this, '${hora}')"><span>${hora}</span><small>Livre</small></button>`;
+      }).join('');
+    }
+
+    window.selecionarHorario = function(btn, hora) {
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      horarioSelecionado = hora;
+      const dataFormatada = dateInput.value.split('-').reverse().join('/');
+      document.getElementById('booking-slot-display').value = `${barberSelect.value} · ${dataFormatada} as ${hora}`;
+    };
+
+    dateInput.addEventListener('change', carregarHorariosDoDia);
+
+    document.getElementById('booking-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!horarioSelecionado) {
+        alert("Selecione um horario livre primeiro.");
+        return;
+      }
+
+      const dataISO = dateInput.value;
+      const dataBR = dataISO.split('-').reverse().join('/');
+      const barbeiro = barberSelect.value;
+      const servico = document.getElementById('booking-service').value;
+      const nome = document.getElementById('client-name').value.trim();
+      const telefone = document.getElementById('client-phone').value.trim();
+      const endereco = document.getElementById('client-address').value.trim();
+      const usouCortesia = document.getElementById('usar-cortesia-chk').checked &&
+        clienteAtualAgenda &&
+        clienteAtualAgenda.cortesias_disponiveis > 0;
+
+      const clienteSalvo = await salvarOuBuscarCliente(nome, telefone);
+
+      const { error } = await db.from('agendamentos').insert([{
+        data: dataISO,
+        horario: horarioSelecionado,
+        barbeiro_nome: barbeiro,
+        cliente_id: clienteSalvo ? clienteSalvo.id : null,
+        cliente_nome: nome,
+        cliente_telefone: telefone,
+        servico: servico,
+        tipo_atendimento: tipoAtendimentoAtual,
+        endereco: tipoAtendimentoAtual === 'Em Domicilio' ? endereco : null,
+        usou_cortesia: usouCortesia,
+        status: 'Aguardando WhatsApp'
+      }]);
+
+      if (error) {
+        alert("Esse horario com este barbeiro acabou de ser reservado! Escolha outro.");
+        carregarHorariosDoDia();
+        return;
+      }
+
+      await carregarHorariosDoDia();
+
+      const linhaLocal = tipoAtendimentoAtual === 'Em Domicilio'
+        ? `*Local:* Em Domicilio (${endereco})\n`
+        : `*Local:* No Studio\n`;
+      const linhaCortesia = usouCortesia
+        ? `*Fidelidade:* Solicita resgate de 1 servico de cortesia\n`
+        : "";
+
+      const mensagem = encodeURIComponent(
+        `Ola! Gostaria de confirmar se o horario de *${dataBR} as ${horarioSelecionado}* com *${barbeiro}* esta disponivel e verificar o valor final.\n\n` +
+        `*Servico:* ${servico}\n` +
+        `*Barbeiro:* ${barbeiro}\n` +
+        linhaLocal +
+        linhaCortesia +
+        `*Cliente:* ${nome}\n` +
+        `*WhatsApp:* ${telefone}`
+      );
+
+      window.open(`https://wa.me/${WHATSAPP_BARBEARIA}?text=${mensagem}`, '_blank');
+      e.target.reset();
+      definirLocal('Na Barbearia');
+      await consultarFidelidadePorTelefone();
+    });
+
+    // UPLOAD DE FOTO DO DISPOSITIVO NO SUPABASE STORAGE
+    async function enviarFotoDispositivo(arquivo) {
+      if (!arquivo) return null;
+      const extensao = arquivo.name.split('.').pop().toLowerCase() || 'jpg';
+      const nomeArquivo = `servicos/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extensao}`;
+
+      const { error } = await db.storage
+        .from(BUCKET_FOTOS)
+        .upload(nomeArquivo, arquivo, { cacheControl: '3600', upsert: false });
+
+      if (error) {
+        throw error;
+      }
+
+      const { data } = db.storage
+        .from(BUCKET_FOTOS)
+        .getPublicUrl(nomeArquivo);
+
+      return data.publicUrl;
+    }
+
+    // ADMIN
+    const adminModal = document.getElementById('admin-modal');
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => {
+      const senha = prompt("Digite a senha de administracao:");
+      if (senha === obterSenhaAdmin()) {
+        carregarServicos();
+        carregarBarbeiros();
+        carregarAgendaAdmin();
+        carregarClientesAdmin();
+        adminModal.classList.add('open');
+      } else if (senha !== null) {
+        alert("Senha incorreta.");
+      }
+    });
+
+    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.remove('open'));
+
+    const tabSrv = document.getElementById('tab-admin-servicos');
+    const tabBrb = document.getElementById('tab-admin-barbeiros');
+    const tabAgd = document.getElementById('tab-admin-agenda');
+    const tabCli = document.getElementById('tab-admin-clientes');
+    const tabPwd = document.getElementById('tab-admin-senha');
+
+    const paneSrv = document.getElementById('pane-admin-servicos');
+    const paneBrb = document.getElementById('pane-admin-barbeiros');
+    const paneAgd = document.getElementById('pane-admin-agenda');
+    const paneCli = document.getElementById('pane-admin-clientes');
+    const panePwd = document.getElementById('pane-admin-senha');
+
+    function ativarAbaAdmin(abaAtiva, painelAtivo) {
+      [tabSrv, tabBrb, tabAgd, tabCli, tabPwd].forEach(t => t.classList.remove('active'));
+      [paneSrv, paneBrb, paneAgd, paneCli, panePwd].forEach(p => { p.style.display = 'none'; });
+      abaAtiva.classList.add('active');
+      painelAtivo.style.display = 'block';
+    }
+
+    tabSrv.addEventListener('click', () => ativarAbaAdmin(tabSrv, paneSrv));
+    tabBrb.addEventListener('click', () => ativarAbaAdmin(tabBrb, paneBrb));
+    tabAgd.addEventListener('click', () => {
+      ativarAbaAdmin(tabAgd, paneAgd);
+      carregarAgendaAdmin();
+    });
+    tabCli.addEventListener('click', () => {
+      ativarAbaAdmin(tabCli, paneCli);
+      carregarClientesAdmin();
+    });
+    tabPwd.addEventListener('click', () => ativarAbaAdmin(tabPwd, panePwd));
+
+    document.getElementById('password-admin-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const atual = document.getElementById('pass-atual').value;
+      const nova = document.getElementById('pass-nova').value.trim();
+      const confirmar = document.getElementById('pass-confirmar').value.trim();
+
+      if (atual !== obterSenhaAdmin()) {
+        alert("A senha atual esta incorreta.");
+        return;
+      }
+      if (nova.length < 4) {
+        alert("A nova senha deve ter pelo menos 4 caracteres.");
+        return;
+      }
+      if (nova !== confirmar) {
+        alert("A confirmacao da nova senha nao coincide.");
+        return;
+      }
+
+      salvarSenhaAdmin(nova);
+      e.target.reset();
+      alert("Senha do Admin atualizada com sucesso!");
+    });
+
+    document.getElementById('reset-pass-btn').addEventListener('click', () => {
+      if (confirm("Restaurar a senha do Admin para o padrao (1512)?")) {
+        localStorage.removeItem(STORAGE_KEY_SENHA);
+        document.getElementById('password-admin-form').reset();
+        alert("Senha restaurada para 1512.");
+      }
+    });
+
+    function renderizarListaAdminServicos() {
+      const list = document.getElementById('admin-services-list');
+      list.innerHTML = todosServicos.map(s => {
+        const precoFmt = Number(s.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        return `
+          <div class="admin-row">
+            <div class="admin-row-left">
+              <img src="${s.foto || 'img/corte3.jpg'}" class="admin-thumb" alt="">
+              <div>
+                <strong>${s.nome}</strong>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">${s.categoria} · <span style="color: var(--gold-light);">A partir de ${precoFmt}</span></div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="action-pill edit" onclick="prepararEdicaoServico(${s.id})">✏️ Editar</button>
+              <button class="action-pill del" onclick="excluirServico(${s.id})">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.prepararEdicaoServico = function(id) {
+      const srv = todosServicos.find(item => item.id === id);
+      if (!srv) return;
+      document.getElementById('edit-service-id').value = srv.id;
+      document.getElementById('srv-categoria').value = srv.categoria;
+      document.getElementById('srv-nome').value = srv.nome;
+      document.getElementById('srv-preco').value = srv.preco;
+      document.getElementById('srv-arquivo').value = "";
+      document.getElementById('srv-foto').value = srv.foto || "";
+      document.getElementById('form-service-title').textContent = `✏️ Editando: ${srv.nome}`;
+      document.getElementById('save-service-btn').textContent = "Atualizar Servico";
+      document.getElementById('cancel-edit-btn').style.display = "inline-flex";
+    };
+
+    function resetarFormServico() {
+      document.getElementById('service-admin-form').reset();
+      document.getElementById('edit-service-id').value = "";
+      document.getElementById('form-service-title').textContent = "+ Cadastrar Novo Servico";
+      document.getElementById('save-service-btn').textContent = "Salvar Servico";
+      document.getElementById('cancel-edit-btn').style.display = "none";
+    }
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetarFormServico);
+
+    document.getElementById('service-admin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btnSalvar = document.getElementById('save-service-btn');
+      const arquivoInput = document.getElementById('srv-arquivo');
+      const arquivoSelecionado = arquivoInput.files[0];
+
+      let urlFoto = document.getElementById('srv-foto').value.trim();
+
+      try {
+        btnSalvar.disabled = true;
+        btnSalvar.textContent = arquivoSelecionado ? "Enviando foto..." : "Salvando...";
+
+        if (arquivoSelecionado) {
+          urlFoto = await enviarFotoDispositivo(arquivoSelecionado);
+          document.getElementById('srv-foto').value = urlFoto;
+        }
+
+        const idEdicao = document.getElementById('edit-service-id').value;
+        const payload = {
+          categoria: document.getElementById('srv-categoria').value.trim(),
+          nome: document.getElementById('srv-nome').value.trim(),
+          preco: parseFloat(document.getElementById('srv-preco').value),
+          foto: urlFoto
+        };
+
+        if (idEdicao) {
+          await db.from('servicos').update(payload).eq('id', idEdicao);
+        } else {
+          await db.from('servicos').insert([payload]);
+        }
+
+        resetarFormServico();
+        await carregarServicos();
+      } catch (err) {
+        console.error(err);
+        alert("Erro ao enviar a foto do dispositivo. Confira se o bucket 'fotos-servicos' existe e esta publico no Supabase.");
+      } finally {
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = document.getElementById('edit-service-id').value ? "Atualizar Servico" : "Salvar Servico";
+      }
+    });
+
+    window.excluirServico = async function(id) {
+      if (confirm("Excluir este servico?")) {
+        await db.from('servicos').delete().eq('id', id);
+        await carregarServicos();
+      }
+    };
+
+    function renderizarListaAdminBarbeiros() {
+      const list = document.getElementById('admin-barbers-list');
+      list.innerHTML = todosBarbeiros.map(b => `
+        <div class="admin-row">
+          <div>
+            <strong>${b.nome}</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">${b.especialidade || 'Barbeiro'}</div>
+          </div>
+          <button class="action-pill del" onclick="excluirBarbeiro(${b.id})">Remover</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('barber-admin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nome = document.getElementById('brb-nome').value.trim();
+      const especialidade = document.getElementById('brb-esp').value.trim() || 'Corte e Barba';
+      await db.from('barbeiros').insert([{ nome, especialidade }]);
+      e.target.reset();
+      await carregarBarbeiros();
+    });
+
+    window.excluirBarbeiro = async function(id) {
+      if (todosBarbeiros.length <= 1) {
+        alert("Deixe pelo menos um barbeiro cadastrado.");
+        return;
+      }
+      if (confirm("Remover este barbeiro?")) {
+        await db.from('barbeiros').delete().eq('id', id);
+        await carregarBarbeiros();
+      }
+    };
+
+    async function carregarAgendaAdmin() {
+      const dataFiltro = adminDateInput.value;
+      const { data } = await db.from('agendamentos').select('*').eq('data', dataFiltro).order('horario', { ascending: true });
+      const list = document.getElementById('admin-bookings-list');
+      if (!data || data.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted);">Nenhum horario reservado para esta data.</p>`;
+        return;
+      }
+      list.innerHTML = data.map(ag => {
+        const infoLocal = ag.tipo_atendimento === 'Em Domicilio'
+          ? `🏠 Em Domicilio (${ag.endereco || 'Endereco nao informado'})`
+          : `✂️ No Studio`;
+        const tagCortesia = ag.usou_cortesia ? `<span class="badge-cortesia">Cortesia</span>` : "";
+        return `
+          <div class="admin-row">
+            <div>
+              <strong>${ag.horario} · ${ag.barbeiro_nome}</strong> — Cliente: <strong>${ag.cliente_nome}</strong> (${ag.cliente_telefone})${tagCortesia}
+              <div style="font-size: 0.8rem; color: var(--text-muted);">${ag.servico} · <strong>${infoLocal}</strong> · Status: <strong style="color: var(--gold-light);">${ag.status}</strong></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="action-pill ok" onclick="confirmarAgendamento(${ag.id})">Confirmar</button>
+              <button class="action-pill del" onclick="liberarHorario(${ag.id})">Liberar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    adminDateInput.addEventListener('change', carregarAgendaAdmin);
+
+    window.confirmarAgendamento = async function(id) {
+      const { data: ag } = await db.from('agendamentos').select('*').eq('id', id).single();
+      if (!ag) return;
+
+      if (ag.status !== 'Confirmado') {
+        const cliente = ag.cliente_id
+          ? (await db.from('clientes').select('*').eq('id', ag.cliente_id).maybeSingle()).data
+          : await salvarOuBuscarCliente(ag.cliente_nome, ag.cliente_telefone);
+
+        if (cliente) {
+          let cortesiasAtuais = cliente.cortesias_disponiveis;
+          let pontosAtuais = cliente.pontos;
+
+          if (ag.usou_cortesia && cortesiasAtuais > 0) {
+            cortesiasAtuais -= 1;
+          } else {
+            const somaPontos = pontosAtuais + 1;
+            const ganhas = Math.floor(somaPontos / 10);
+            cortesiasAtuais += ganhas;
+            pontosAtuais = somaPontos % 10;
+          }
+
+          await db.from('clientes').update({
+            cliente_id: undefined,
+            pontos: pontosAtuais,
+            cortesias_disponiveis: cortesiasAtuais,
+            total_atendimentos: cliente.total_atendimentos + 1,
+            atualizado_em: new Date().toISOString()
+          }).eq('id', cliente.id);
+
+          if (!ag.cliente_id) {
+            await db.from('agendamentos').update({ cliente_id: cliente.id }).eq('id', id);
+          }
+        }
+      }
+
+      await db.from('agendamentos').update({ status: 'Confirmado' }).eq('id', id);
+      await carregarAgendaAdmin();
+      await carregarClientesAdmin();
+    };
+
+    window.liberarHorario = async function(id) {
+      if (confirm("Liberar este horario novamente?")) {
+        await db.from('agendamentos').delete().eq('id', id);
+        carregarAgendaAdmin();
+        carregarHorariosDoDia();
+      }
+    };
+
+    // CLIENTES E FIDELIDADE (ADMIN)
+    async function carregarClientesAdmin() {
+      const { data, error } = await db
+        .from('clientes')
+        .select('*')
+        .order('nome', { ascending: true });
+
+      if (error) { console.error(error); return; }
+      todosClientes = data || [];
+      renderizarListaAdminClientes();
+    }
+
+    function renderizarListaAdminClientes() {
+      const termo = (document.getElementById('busca-cliente-admin').value || "").trim().toLowerCase();
+      const termoTel = limparTelefone(termo);
+      const list = document.getElementById('admin-clients-list');
+
+      const filtrados = todosClientes.filter(c => {
+        if (!termo) return true;
+        const matchNome = (c.nome || "").toLowerCase().includes(termo);
+        const matchTel = termoTel && limparTelefone(c.telefone).includes(termoTel);
+        return matchNome || matchTel;
+      });
+
+      if (filtrados.length === 0) {
+        list.innerHTML = `<p style="color: var(--text-muted);">Nenhum cliente encontrado.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtrados.map(c => {
+        const badgeCortesia = c.cortesias_disponiveis > 0
+          ? `<span class="badge-cortesia">${c.cortesias_disponiveis} cortesia(s)</span>`
+          : "";
+        return `
+          <div class="admin-row">
+            <div>
+              <strong>${c.nome}</strong> · <span style="color: var(--text-muted);">${c.telefone}</span>${badgeCortesia}
+              <div style="font-size: 0.8rem; color: var(--text-muted);">
+                Pontos: <strong style="color: var(--gold-light);">${c.pontos}/10</strong> · Atendimentos: <strong>${c.total_atendimentos}</strong>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="action-pill ok" onclick="somarPontoManual(${c.id})">+1 Ponto</button>
+              <button class="action-pill edit" onclick="resgatarCortesiaManual(${c.id})" ${c.cortesias_disponiveis <= 0 ? 'disabled style="opacity:0.45;"' : ''}>Resgatar Cortesia</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('busca-cliente-admin').addEventListener('input', renderizarListaAdminClientes);
+
+    document.getElementById('client-admin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nome = document.getElementById('cli-nome').value.trim();
+      const telLimpo = limparTelefone(document.getElementById('cli-telefone').value);
+      const pontosIniciais = Math.min(9, Math.max(0, parseInt(document.getElementById('cli-pontos').value || "0", 10)));
+
+      if (telLimpo.length < 8) {
+        alert("Informe um WhatsApp valido com DDD.");
+        return;
+      }
+
+      const { data: existente } = await db.from('clientes').select('*').eq('telefone', telLimpo).maybeSingle();
+
+      if (existente) {
+        await db.from('clientes').update({
+          nome: nome,
+          pontos: pontosIniciais,
+          atualizado_em: new Date().toISOString()
+        }).eq('id', existente.id);
+      } else {
+        await db.from('clientes').insert([{
+          nome: nome,
+          telefone: telLimpo,
+          pontos: pontosIniciais,
+          cortesias_disponiveis: 0,
+          total_atendimentos: 0
+        }]);
+      }
+
+      e.target.reset();
+      document.getElementById('cli-pontos').value = "0";
+      await carregarClientesAdmin();
+    });
+
+    window.somarPontoManual = async function(id) {
+      const cli = todosClientes.find(item => item.id === id);
+      if (!cli) return;
+
+      const soma = cli.pontos + 1;
+      const ganhas = Math.floor(soma / 10);
+      const restantes = soma % 10;
+
+      await db.from('clientes').update({
+        pontos: restantes,
+        cortesias_disponiveis: cli.cortesias_disponiveis + ganhas,
+        total_atendimentos: cli.total_atendimentos + 1,
+        atualizado_em: new Date().toISOString()
+      }).eq('id', id);
+
+      await carregarClientesAdmin();
+    };
+
+    window.resgatarCortesiaManual = async function(id) {
+      const cli = todosClientes.find(item => item.id === id);
+      if (!cli || cli.cortesias_disponiveis <= 0) return;
+
+      if (confirm(`Resgatar 1 servico de cortesia de ${cli.nome}?`)) {
+        await db.from('clientes').update({
+          cortesias_disponiveis: cli.cortesias_disponiveis - 1,
+          atualizado_em: new Date().toISOString()
+        }).eq('id', id);
+
+        await carregarClientesAdmin();
+      }
+    };
+
+    carregarServicos();
+    carregarBarbeiros();
+  </script>
+</body>
+</html>
