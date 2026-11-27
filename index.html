@@ -1735,20 +1735,42 @@
     // ADMIN
     const adminModal = document.getElementById('admin-modal');
 
-    document.getElementById('open-admin-btn').addEventListener('click', () => {
-      const senha = prompt("Digite a senha de administracao:");
-      if (senha === obterSenhaAdmin()) {
-        carregarServicos();
-        carregarBarbeiros();
-        carregarAgendaAdmin();
-        carregarClientesAdmin();
-        adminModal.classList.add('open');
-      } else if (senha !== null) {
-        alert("Senha incorreta.");
-      }
-    });
+    document.getElementById('open-admin-btn').addEventListener('click', async () => {
 
-    document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.remove('open'));
+      const email = prompt("Digite o e-mail do administrador:");
+      if (!email) return;
+
+      const senha = prompt("Digite a senha do administrador:");
+      if (!senha) return;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: senha
+      });
+
+      if (error) {
+        alert("Erro no login: " + error.message);
+        return;
+      }
+
+      if (data.user.id !== "36fb7348-6bcd-43d7-89bc-a28853e0f7e5") {
+        await supabase.auth.signOut();
+        alert("Acesso não autorizado.");
+        return;
+      }
+
+      adminModal.classList.add('open');
+
+      await carregarServicos();
+      await carregarBarbeiros();
+      await carregarAgendaAdmin();
+      await carregarClientesAdmin();
+ });
+
+ document.getElementById('close-admin-btn').addEventListener('click', async () => {
+    await supabase.auth.signOut();
+    adminModal.classList.remove('open');
+});
 
     const tabSrv = document.getElementById('tab-admin-servicos');
     const tabBrb = document.getElementById('tab-admin-barbeiros');
