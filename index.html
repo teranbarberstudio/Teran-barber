@@ -1536,7 +1536,13 @@
 
     async function carregarServicos() {
       const { data, error } = await db.from('servicos').select('*').order('id', { ascending: true });
-      if (error) { console.error(error); return; }
+      if (error) {
+        console.error(error);
+        alert("Erro ao carregar serviços: " + error.message);
+        return;
+}
+
+      console.log("Serviços carregados:", data);
       todosServicos = data || [];
       renderizarCategorias();
       renderizarCardsServicos();
