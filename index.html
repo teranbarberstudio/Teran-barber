@@ -1618,10 +1618,10 @@
       document.getElementById('booking-slot-display').value = "";
 
       const { data: ocupados, error } = await db
-        .from('agendamentos')
-        .select('horario, status')
-        .eq('data', dataEscolhida)
-        .eq('barbeiro_nome', barbeiroEscolhido);
+       .rpc('consultar_horarios', {
+         p_data: dataEscolhida,
+         p_barbeiro: barbeiroEscolhido
+        });
 
       if (error) { console.error(error); return; }
 
