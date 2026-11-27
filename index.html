@@ -1888,7 +1888,7 @@
         await carregarServicos();
       } catch (err) {
         console.error(err);
-        alert("Erro ao enviar a foto do dispositivo. Confira se o bucket 'fotos-servicos' existe e esta publico no Supabase.");
+        alert("Erro: " + (err.message || JSON.stringify(err)));
       } finally {
         btnSalvar.disabled = false;
         btnSalvar.textContent = document.getElementById('edit-service-id').value ? "Atualizar Servico" : "Salvar Servico";
