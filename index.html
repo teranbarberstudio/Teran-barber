@@ -841,6 +841,58 @@
     from { opacity: 0.3; }
     to { opacity: 1; }
 }
+/* AJUSTES PARA CELULARES */
+@media (max-width: 540px) {
+
+    .booking-box {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .booking-box > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .booking-box form,
+    .booking-box .form-group {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .booking-box input,
+    .booking-box select,
+    .booking-box textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+
+    .booking-box .btn-gold {
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+        padding: 14px 10px;
+        box-sizing: border-box;
+    }
+
+    .slots-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .flatpickr-input {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
@@ -1226,14 +1278,81 @@
         style="text-transform: uppercase;"
     >
 
-    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
-        🎁 <strong>Indique e Ganhe!</strong><br>
-        Indique 1 amigo e ganhe 20% de desconto.<br>
-        Acumule 2 indicações válidas, sem utilizar o desconto,
-        e ganhe 1 serviço grátis!<br>
-        As indicações são validadas após o primeiro atendimento
-        do amigo indicado.
+   <div style="border: 1px solid #b89750;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 16px;
+            background: rgba(184, 151, 80, 0.08);
+            text-align: center;">
+
+    <h3 style="color: #d4af37; margin-bottom: 8px;">
+        🎁 INDIQUE E GANHE!
+    </h3>
+
+    <p style="font-size: 0.9rem; margin-bottom: 16px;">
+        Seus amigos ganham estilo.
+        Você ganha recompensas!
     </p>
+
+    <div style="display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;">
+
+        <div style="border: 1px solid #b89750;
+                    border-radius: 12px;
+                    padding: 12px 6px;">
+
+            <p style="font-size: 0.85rem;">
+                Indique 1 amigo
+            </p>
+
+            <h2 style="color: #d4af37; font-size: 1.8rem;">
+                20%
+            </h2>
+
+            <strong style="font-size: 0.75rem;">
+                DE DESCONTO
+            </strong>
+        </div>
+
+        <div style="border: 1px solid #b89750;
+                    border-radius: 12px;
+                    padding: 12px 6px;">
+
+            <p style="font-size: 0.85rem;">
+                Indique 2 amigos
+            </p>
+
+            <h2 style="color: #d4af37; font-size: 1.4rem;">
+                GRÁTIS
+            </h2>
+
+            <strong style="font-size: 0.75rem;">
+                1 SERVIÇO
+            </strong>
+        </div>
+
+    </div>
+
+    <div style="font-size: 0.85rem;
+                color: var(--text-muted);
+                text-align: left;
+                line-height: 1.6;
+                margin-top: 16px;">
+
+        <p>
+            ✓ Acumule 2 indicações válidas, sem utilizar
+            o desconto, e ganhe 1 serviço grátis!
+        </p>
+
+        <p style="margin-top: 8px;">
+            ✓ As indicações são validadas após o
+            primeiro atendimento do amigo indicado.
+        </p>
+
+    </div>
+
+</div>
 </div>
           <div class="fidelidade-box" id="fidelidade-status">
             Digite seu WhatsApp para consultar seus pontos (10 pontos = 1 servico de cortesia).
@@ -1246,10 +1365,10 @@
           </div>
 
           <button type="submit" class="btn-gold" style="width: 100%; margin-top: 6px;">
-            💬 Perguntar Disponibilidade e Valor no WhatsApp
+              💬 Perguntar disponibilidade e valor no WhatsApp para finalizar
           </button>
           <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 10px; text-align: center;">
-- Valores exibidos sao iniciais ("a partir de") e podem variar conforme o local ou detalhes do servico.
+            Os Valores exibidos são iniciais ("a partir de") e podem variar conforme o local ou detalhes do serviço.
           </p>
         </form>
       </div>
@@ -2829,7 +2948,13 @@ window.compartilharIndicacao = function(id) {
         return `
           <div class="admin-row">
             <div>
-              <strong>${c.nome}</strong> · <span style="color: var(--text-muted);">${c.telefone}</span>${badgeCortesia}
+               <strong>${c.nome}</strong>
+
+               <button class="action-pill edit"
+                  onclick="editarNomeCliente(${c.id})">
+                    ✏️ Editar nome
+               </button>
+               · <span style="color: var(--text-muted);">${c.telefone}</span>${badgeCortesia}
               <div style="font-size: 0.8rem; color: var(--text-muted);">
                 Pontos: <strong style="color: var(--gold-light);">${c.pontos}/10</strong> · Atendimentos: <strong>${c.total_atendimentos}</strong>
               </div>
@@ -2960,6 +3085,44 @@ window.compartilharIndicacao = function(id) {
         alert("Erro ao salvar cliente: " + error.message);
     }
 });
+window.editarNomeCliente = async function(id) {
+
+    const cliente = todosClientes.find(c => c.id === id);
+
+    if (!cliente) {
+        alert("Cliente não encontrado.");
+        return;
+    }
+
+    const novoNome = prompt(
+        "Digite o novo nome do cliente:",
+        cliente.nome
+    );
+
+    if (novoNome === null) return;
+
+    if (!novoNome.trim()) {
+        alert("O nome não pode ficar vazio.");
+        return;
+    }
+
+    const { error } = await db
+        .from('clientes')
+        .update({
+            nome: novoNome.trim(),
+            atualizado_em: new Date().toISOString()
+        })
+        .eq('id', id);
+
+    if (error) {
+        alert("Erro ao alterar nome: " + error.message);
+        return;
+    }
+
+    await carregarClientesAdmin();
+
+    alert("Nome atualizado com sucesso!");
+};
     window.somarPontoManual = async function(id) {
       const cli = todosClientes.find(item => item.id === id);
       if (!cli) return;
