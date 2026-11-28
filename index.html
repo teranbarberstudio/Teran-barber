@@ -1381,20 +1381,16 @@
 
   </form>
 
-  <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
+   <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
   <div id="admin-barbers-list"></div>
 
 </div>
-
-        <h4 style="margin-bottom: 12px;">Barbeiros na Agenda</h4>
-        <div id="admin-barbers-list"></div>
-      </div>
 
       <!-- ABA 3: AGENDA -->
       <div id="pane-admin-agenda" style="display: none;">
         <div class="form-group" style="max-width: 260px;">
           <label>Filtrar por Dia:</label>
-          <input type="date" id="admin-filter-date">
+          <input type="text" id="admin-filter-date" placeholder="DD/MM/AAAA">
         </div>
         <div id="admin-bookings-list"></div>
       </div>
@@ -1533,9 +1529,6 @@
     </div>
   </div>
 
-  <!-- Script oficial de embed do Instagram -->
-  <script async src="//www.instagram.com/embed.js"></script>
-
   <script>
     const NOME_MARCA = "TERAN BARBER STUDIO";
     const ARROBA_MARCA = "@teranbarberstudio";
@@ -1631,22 +1624,33 @@
     let horarioSelecionado = "";
     let clienteAtualAgenda = null;
 
-    const hojeISO = new Date().toISOString().split('T')[0];
-    const barberSelect = document.getElementById('booking-barber');
-    const dateInput = document.getElementById('booking-date');
-    flatpickr(dateInput, {
-      locale: "pt",
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "d/m/Y",
-      minDate: "today",
-      defaultDate: "today",
-      disableMobile: true
-    });
-    const adminDateInput = document.getElementById('admin-filter-date');
-    dateInput.value = hojeISO;
-    dateInput.min = hojeISO;
-    adminDateInput.value = hojeISO;
+   const hojeISO = new Date().toLocaleDateString('en-CA', {
+    timeZone: 'America/Sao_Paulo'
+});
+
+const barberSelect = document.getElementById('booking-barber');
+const dateInput = document.getElementById('booking-date');
+
+flatpickr(dateInput, {
+    locale: "pt",
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d/m/Y",
+    minDate: hojeISO,
+    defaultDate: hojeISO,
+    disableMobile: true
+});
+
+const adminDateInput = document.getElementById('admin-filter-date');
+
+flatpickr(adminDateInput, {
+    locale: "pt",
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "d/m/Y",
+    defaultDate: hojeISO,
+    disableMobile: true
+});
 
     async function consultarFidelidadePorTelefone() {
       const telLimpo = limparTelefone(document.getElementById('client-phone').value);
@@ -1875,20 +1879,35 @@ function mudarSlide(direcao) {
       }).join('');
     }
 
-    function preencherSelectServicos() {
-      const select = document.getElementById('booking-service');
-      select.innerHTML = todosServicos.map(s => {
-        const precoFmt = Number(s.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        const texto = `${s.nome} (a partir de ${precoFmt})`;
-        return `<option value="${texto}">${texto}</option>`;
-      }).join('');
-    }
+   function preencherSelectServicos() {
+    const select = document.getElementById('booking-service');
 
-    window.escolherServico = function(textoServico) {
-      document.getElementById('booking-service').value = textoServico;
-      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
-    };
+    select.innerHTML = "";
 
+    todosServicos.forEach(s => {
+        const precoFmt = Number(s.preco).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+
+        const option = document.createElement('option');
+
+        option.value = s.nome;
+        option.textContent = `${s.nome} (a partir de ${precoFmt})`;
+
+        select.appendChild(option);
+    });
+}
+
+window.escolherServico = function(textoServico) {
+    const nomeServico = textoServico.split(' (a partir de ')[0];
+
+    document.getElementById('booking-service').value = nomeServico;
+
+    document.getElementById('agenda').scrollIntoView({
+        behavior: 'smooth'
+    });
+};
     async function carregarHorariosDoDia() {
       const dataEscolhida = dateInput.value;
       const barbeiroEscolhido = barberSelect.value;
@@ -1954,6 +1973,7 @@ if (horariosDisponiveis.length === 0) {
       }
 
       const dataISO = dateInput.value;
+      const horarioAgendado = horarioSelecionado;
       const dataBR = dataISO.split('-').reverse().join('/');
       const barbeiro = barberSelect.value;
       const servico = document.getElementById('booking-service').value;
@@ -2002,7 +2022,7 @@ const { error } = await db.rpc('criar_agendamento', {
         : "";
 
       const mensagem = encodeURIComponent(
-        `Ola! Gostaria de confirmar se o horario de *${dataBR} as ${horarioSelecionado}* com *${barbeiro}* esta disponivel e verificar o valor final.\n\n` +
+        `Ola! Gostaria de confirmar se o horario de *${dataBR} as ${horarioAgendado}* com *${barbeiro}* esta disponivel e verificar o valor final.\n\n` +
         `*Servico:* ${servico}\n` +
         `*Barbeiro:* ${barbeiro}\n` +
         linhaLocal +
